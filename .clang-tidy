@@ -1,0 +1,70 @@
+# Guardrails for pairwise_aligner (see test/guardrails/README.md). `just tidy` checks only lines changed
+# against the base branch, so existing code is not flagged until it is touched.
+#
+# Disabled checks contradict deliberate idioms here, not taste:
+#   concat-nested-namespaces    `namespace seqan::pairwise_aligner { inline namespace v1 {` layout
+#   avoid-variadic-functions    `...` overloads are the lowest-priority fallback in CPO dispatch
+#   narrowing-conversions,
+#   signed-bitwise              SIMD lane arithmetic and masks
+#   throwing-static-initialization  gtest fixtures built at namespace scope
+Checks: >
+  -*,
+  bugprone-*,
+  -bugprone-easily-swappable-parameters,
+  -bugprone-narrowing-conversions,
+  -bugprone-signed-bitwise,
+  -bugprone-throwing-static-initialization,
+  modernize-*,
+  -modernize-avoid-c-arrays,
+  -modernize-avoid-variadic-functions,
+  -modernize-concat-nested-namespaces,
+  -modernize-use-auto,
+  -modernize-use-designated-initializers,
+  -modernize-use-nodiscard,
+  -modernize-use-trailing-return-type,
+  readability-identifier-naming
+WarningsAsErrors: 'bugprone-*,modernize-*,readability-*'
+HeaderFilterRegex: '.*/(include/pairwise_aligner|test/unit)/.*'
+FormatStyle: file
+CheckOptions:
+  # snake_case everywhere. Allowed on top:
+  #   - a leading `_` marks implementation details (`_cpo`, `_impl`, `_simd_index_map<...>::type`, `_data`);
+  #   - `1xN` / `NxN` name score-model shapes (`score_model_matrix_simd_NxN`);
+  #   - type template parameters end in `_t`, packs may be called `types`;
+  #   - gtest's own method names.
+  readability-identifier-naming.NamespaceCase: lower_case
+  readability-identifier-naming.NamespaceIgnoredRegexp: '^(_?[a-z][a-z0-9_]*(_(1xN|NxN))?|1xN|NxN)$'
+  readability-identifier-naming.ClassCase: lower_case
+  readability-identifier-naming.ClassIgnoredRegexp: '^_?[a-z][a-z0-9_]*(_(1xN|NxN))?$'
+  readability-identifier-naming.StructCase: lower_case
+  readability-identifier-naming.StructIgnoredRegexp: '^_?[a-z][a-z0-9_]*(_(1xN|NxN))?$'
+  readability-identifier-naming.UnionCase: lower_case
+  readability-identifier-naming.UnionIgnoredRegexp: '^_?[a-z][a-z0-9_]*(_(1xN|NxN))?$'
+  readability-identifier-naming.EnumCase: lower_case
+  readability-identifier-naming.EnumIgnoredRegexp: '^_?[a-z][a-z0-9_]*(_(1xN|NxN))?$'
+  readability-identifier-naming.EnumConstantCase: lower_case
+  readability-identifier-naming.EnumConstantIgnoredRegexp: '^_?[a-z][a-z0-9_]*(_(1xN|NxN))?$'
+  readability-identifier-naming.TypeAliasCase: lower_case
+  readability-identifier-naming.TypeAliasIgnoredRegexp: '^_?[a-z][a-z0-9_]*(_(1xN|NxN))?$'
+  readability-identifier-naming.TypedefCase: lower_case
+  readability-identifier-naming.TypedefIgnoredRegexp: '^_?[a-z][a-z0-9_]*(_(1xN|NxN))?$'
+  readability-identifier-naming.ConceptCase: lower_case
+  readability-identifier-naming.ConceptIgnoredRegexp: '^_?[a-z][a-z0-9_]*(_(1xN|NxN))?$'
+  readability-identifier-naming.FunctionCase: lower_case
+  readability-identifier-naming.FunctionIgnoredRegexp: '^_?[a-z][a-z0-9_]*(_(1xN|NxN))?$'
+  readability-identifier-naming.MethodCase: lower_case
+  readability-identifier-naming.MethodIgnoredRegexp: '^(_?[a-z][a-z0-9_]*|SetUp|TearDown|GetParam|TestBody)$'
+  readability-identifier-naming.VariableCase: lower_case
+  readability-identifier-naming.VariableIgnoredRegexp: '^_?[a-z][a-z0-9_]*(_(1xN|NxN))?$'
+  readability-identifier-naming.ParameterCase: lower_case
+  readability-identifier-naming.ParameterIgnoredRegexp: '^_?[a-z][a-z0-9_]*(_(1xN|NxN))?$'
+  readability-identifier-naming.MemberCase: lower_case
+  readability-identifier-naming.MemberIgnoredRegexp: '^_?[a-z][a-z0-9_]*(_(1xN|NxN))?$'
+  readability-identifier-naming.ValueTemplateParameterCase: lower_case
+  readability-identifier-naming.ValueTemplateParameterIgnoredRegexp: '^_?[a-z][a-z0-9_]*(_(1xN|NxN))?$'
+  readability-identifier-naming.TemplateTemplateParameterCase: lower_case
+  readability-identifier-naming.TemplateTemplateParameterIgnoredRegexp: '^_?[a-z][a-z0-9_]*(_(1xN|NxN))?$'
+  readability-identifier-naming.TypeTemplateParameterCase: lower_case
+  readability-identifier-naming.TypeTemplateParameterSuffix: _t
+  readability-identifier-naming.TypeTemplateParameterIgnoredRegexp: '^(_?[a-z][a-z0-9_]*_t|([a-z][a-z0-9_]*_)?types)$'
+  readability-identifier-naming.MacroDefinitionCase: UPPER_CASE

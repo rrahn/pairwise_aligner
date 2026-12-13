@@ -1,0 +1,98 @@
+# Based on lib/seqan3/.clang-format; braces after control statements, else and lambdas stay on the same line, as in the existing code.
+# Only options that differ from LLVM are listed.
+BasedOnStyle: LLVM
+AccessModifierOffset: -4
+AlignConsecutiveBitFields:
+  PadOperators: true
+AlignConsecutiveDeclarations:
+  PadOperators: true
+AlignConsecutiveMacros:
+  PadOperators: true
+AlignOperands: AlignAfterOperator
+AllowAllArgumentsOnNextLine: false
+AllowAllParametersOfDeclarationOnNextLine: false
+AllowBreakBeforeNoexceptSpecifier: OnlyWithParen
+AllowShortBlocksOnASingleLine: Empty
+AllowShortFunctionsOnASingleLine:
+  Empty: false
+  Inline: false
+  Other: false
+BraceWrapping:
+  AfterCaseLabel: true
+  AfterClass: true
+  AfterControlStatement: Never
+  AfterEnum: true
+  AfterExternBlock: true
+  AfterFunction: true
+  AfterNamespace: true
+  AfterStruct: true
+  AfterUnion: true
+  BeforeCatch: false
+  BeforeElse: false
+  BeforeLambdaBody: false
+  BeforeWhile: false
+  IndentBraces: false
+  SplitEmptyFunction: false
+  SplitEmptyRecord: false
+  SplitEmptyNamespace: false
+BreakBeforeBinaryOperators: NonAssignment
+BreakBeforeBraces: Custom
+BreakConstructorInitializers: AfterColon
+BreakInheritanceList: AfterColon
+BreakTemplateDeclarations: true
+ColumnLimit: 120
+EmptyLineBeforeAccessModifier: Always
+IncludeBlocks: Regroup
+IncludeCategories:
+- Regex: (<gtest/.*|<benchmark/.*)
+  Priority: 1
+- Regex: (<[[:alnum:]._]+>|<seqan3/std/.*>)
+  Priority: 2
+- Regex: <sdsl/
+  Priority: 3
+- Regex: <seqan3/
+  Priority: 4
+- Regex: <cereal/
+  Priority: 5
+- Regex: <lemon/
+  Priority: 6
+- Regex: .*
+  Priority: 7
+IndentPPDirectives: AfterHash
+IndentWidth: 4
+IntegerLiteralSeparator:
+  Binary: 4
+  Decimal: 3
+  DecimalMinDigitsInsert: 7
+  Hex: 2
+  HexMinDigitsInsert: 4
+  DecimalMinDigits: 7
+  HexMinDigits: 4
+PackArguments:
+  BinPack: OnePerLine
+PackConstructorInitializers: CurrentLine
+PackParameters:
+  BinPack: OnePerLine
+PointerAlignment: Middle
+QualifierAlignment: Custom
+QualifierOrder:
+- static
+- inline
+- constexpr
+- volatile
+- type
+- const
+ReflowComments: Never
+SpaceBeforeParens: Custom
+SpaceBeforeParensOptions:
+  AfterRequiresInClause: true
+  AfterRequiresInExpression: true
+SpacesInContainerLiterals: false
+Standard: c++20
+TabWidth: 4
+WhitespaceSensitiveMacros:
+- SEQAN3_DEPRECATED_HEADER
+- CF_SWIFT_NAME
+- NS_SWIFT_NAME
+- PP_STRINGIZE
+- STRINGIZE
