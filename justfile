@@ -13,7 +13,7 @@ clang_tidy := "uvx --from clang-tidy==23.1.6"
 # Everything CI runs.
 check: lint test
 
-# Fast checks that need no build.
+# Checks that need a configured build tree but no compilation.
 lint: format-check internal-access tidy
 
 configure:
