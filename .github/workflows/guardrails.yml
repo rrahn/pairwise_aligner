@@ -1,5 +1,8 @@
 # SPDX-License-Identifier: CC0-1.0
 
+# One job per guardrail so each fails on its own. Unit tests run in ci_linux.yml.
+# Locally, `just check` runs all of them.
+
 name: Guardrails
 
 on:
@@ -20,16 +23,48 @@ defaults:
   run:
     shell: bash -Eeuxo pipefail {0}
 
+env:
+  # PRs: the target branch. Pushes: the previous tip, so the pushed commits are checked.
+  GUARDRAILS_BASE: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || github.event.before || 'origin/master' }}
+
 jobs:
-  lint:
-    name: just lint
+  format:
+    name: Format
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Install just
+        uses: extractions/setup-just@53165ef7e734c5c07cb06b3c8e7b647c5aa16db3 # v4
+      - name: Format changed lines
+        run: just format-check
+
+  internal-access:
+    name: Public-interface tests
+    runs-on: ubuntu-22.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install just
+        uses: extractions/setup-just@53165ef7e734c5c07cb06b3c8e7b647c5aa16db3 # v4
+      - name: Unit tests reach internals only where allow-listed
+        run: just internal-access
+
+  tidy:
+    name: Tidy
     runs-on: ubuntu-22.04
     timeout-minutes: 30
     container:
       image: ghcr.io/seqan/gcc-14
-    env:
-      # PRs: the target branch. Pushes: the previous tip, so the pushed commits are checked.
-      GUARDRAILS_BASE: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || github.event.before || 'origin/master' }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -37,15 +72,28 @@ jobs:
           submodules: "recursive"
           fetch-depth: 0
           persist-credentials: false
-
       - name: Trust workspace
         run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
-
       - name: Install uv
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-
       - name: Install just
         uses: extractions/setup-just@53165ef7e734c5c07cb06b3c8e7b647c5aa16db3 # v4
+      - name: Tidy changed lines
+        run: just tidy
 
-      - name: Lint changed lines
-        run: just lint
+  header-test:
+    name: Header test
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    container:
+      image: ghcr.io/seqan/gcc-14
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: "recursive"
+          persist-credentials: false
+      - name: Install just
+        uses: extractions/setup-just@53165ef7e734c5c07cb06b3c8e7b647c5aa16db3 # v4
+      - name: Every public header compiles on its own
+        run: just header-test

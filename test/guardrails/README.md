@@ -10,6 +10,8 @@ just format  # fix formatting of the lines you changed
 
 Tools are pinned through `uvx` (`clang-format==23.1.5`, `clang-tidy==23.1.6`), so every machine agrees. Requires `just`, `uv`, `cmake`, and a C++20 compiler.
 
+Run `just check` before pushing. In CI, `.github/workflows/guardrails.yml` runs each check as its own job (format, public-interface tests, tidy, header test); unit tests run in `ci_linux.yml`.
+
 ## Checks
 
 | Check | Recipe | Fails when |
