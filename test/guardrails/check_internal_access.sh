@@ -1,14 +1,16 @@
 #!/usr/bin/env bash
-# Fails if a unit test reaches implementation details (`detail::` or a `::_name`) without an entry in
-# internal_access_allowlist.txt, or if an entry no longer needs to be there.
+# Fails if a test reaches implementation details (`detail::` or a `::_name`) without an entry in the
+# allowlist, or if an entry no longer needs to be there.
+# Allowlist format: `<path> <reason>` per line; `#` comments.
 set -euo pipefail
 
 cd "$(git rev-parse --show-toplevel)"
-allowlist=test/guardrails/internal_access_allowlist.txt
-pattern='(\bdetail::|::_[a-z])'
+allowlist=${GUARDRAILS_ALLOWLIST:-test/guardrails/internal_access_allowlist.txt}
+test_dir=${GUARDRAILS_TEST_DIR:-test/unit}
+pattern=${GUARDRAILS_INTERNAL_PATTERN:-'(\bdetail::|::_[a-z])'}
 
-allowed=$(grep -vE '^\s*(#|$)' "$allowlist" | awk '{print $1}' | sort -u)
-using=$(git ls-files 'test/unit/*.cpp' 'test/unit/*.hpp' | xargs grep -lE "$pattern" | sort -u || true)
+allowed=$(awk '!/^[[:space:]]*(#|$)/ {print $1}' "$allowlist" | sort -u)
+using=$(git ls-files "$test_dir/*.cpp" "$test_dir/*.hpp" | xargs grep -lE "$pattern" | sort -u || true)
 
 status=0
 for file in $(comm -13 <(echo "$allowed") <(echo "$using")); do
