@@ -3,12 +3,12 @@
 Deterministic checks that hold for every change, whoever or whatever wrote it. One entry point:
 
 ```sh
-just check   # lint + build + unit tests (what CI runs)
+just check   # lint + unit tests + header test
 just lint    # format-check, internal-access, tidy — needs `cmake` configure only
 just format  # fix formatting of the lines you changed
 ```
 
-Tools are pinned through `uvx` (`clang-format==23.1.5`, `clang-tidy==23.1.6`), so local runs and CI agree. Requires `just`, `uv`, `cmake`, and a C++20 compiler.
+Tools are pinned through `uvx` (`clang-format==23.1.5`, `clang-tidy==23.1.6`), so every machine agrees. Requires `just`, `uv`, `cmake`, and a C++20 compiler.
 
 ## Checks
 
@@ -20,6 +20,7 @@ Tools are pinned through `uvx` (`clang-format==23.1.5`, `clang-tidy==23.1.6`), s
 | Public-interface tests | `internal-access` | a unit test reaches `detail::` or `::_name` without an allowlist entry, or an entry is stale |
 | Warnings | `test` | the build emits a warning (`-Werror`) |
 | Behaviour | `test` | a unit test fails |
+| Self-contained headers | `header-test` | a public header does not compile on its own or lacks a guard |
 
 Every check was proven to fail on a planted violation before it was trusted.
 
@@ -45,7 +46,7 @@ Unit tests exercise what users of the library can call. `internal_access_allowli
 ## Known gaps
 
 - **No clang build.** clang rejects the library (missing `template` disambiguators, assignments through const return values). `tidy_changed_lines.sh` therefore ignores clang compile errors and fails only on `clang-tidy` findings. Fixing these would add a second compiler to CI.
-- **Headers are not self-contained.** `just header-test` fails (e.g. `size_t` and `std::invoke` used without their includes), so it is not part of `check`.
+- **Headers are not self-contained.** `just header-test`, and so `just check`, fails today (e.g. `size_t` and `std::invoke` used without their includes). Fixing the headers is a separate PR.
 - **Findings in existing code.** `tidy` flags these on untouched lines; they look like real bugs:
   - `bugprone-move-forwarding-reference` — `std::move` on forwarding references in `dp_matrix.hpp`, `dp_matrix_block.hpp`, `dp_matrix_column.hpp`;
   - `bugprone-use-after-move` — `dp_matrix_local.hpp`;

@@ -6,12 +6,12 @@ build_dir := "build/unit"
 header_build_dir := "build/header"
 simd_isa := env("PAIRWISE_ALIGNER_SIMD_ISA", "native")
 
-# Pinned so local runs and CI format and lint identically.
+# Pinned so every machine formats and lints identically.
 clang_format := "uvx --from clang-format==23.1.5"
 clang_tidy := "uvx --from clang-tidy==23.1.6"
 
-# Everything CI runs.
-check: lint test
+# Every guardrail; run before committing.
+check: lint test header-test
 
 # Checks that need a configured build tree but no compilation.
 lint: format-check internal-access tidy
