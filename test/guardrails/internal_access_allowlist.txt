@@ -1,0 +1,13 @@
+# Unit tests allowed to reach implementation details (`detail::`, `::_name`).
+# One file per line, then the reason. A new entry needs a reason a reviewer accepts;
+# an entry whose file no longer reaches internals fails the check, so the list only shrinks.
+
+# Reads the host SIMD width / unsigned score trait. Configuration, not internals: making
+# `max_simd_size` and `make_unsigned_t` public removes these four entries.
+test/unit/score_model/score_model_matrix_simd_1xN_test.cpp  host SIMD width parametrises the score model
+test/unit/score_model/score_model_matrix_simd_NxN_test.cpp  unsigned index trait of the SIMD score type
+test/unit/simd/simd_index_map_test.cpp                      host SIMD width sizes the lookup table
+test/unit/simd/simd_selector_avx2_test.cpp                  expected lanes depend on the host SIMD width
+
+# Tests the dp_matrix state handle directly. Candidate to cover through the dp_matrix interface.
+test/unit/matrix/state_handle_test.cpp                      dp_matrix state handle has no public entry point yet
