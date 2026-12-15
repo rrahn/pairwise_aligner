@@ -1,72 +1,32 @@
-# SeqAn Lib Template [![build status][1]][2] [![codecov][3]][4]
-<!--
-    Above uses reference-style links with numbers.
-    See also https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet#links.
+# pairwise_aligner
 
-    For example, `[![build status][1]][2]` evaluates to the following:
-        `[link_text][2]`
-        `[2]` is a reference to a link, i.e. `[link_text](https://...)`
+`pairwise_aligner` is a header-only C++20 library for pairwise sequence alignment.
+It supports individual alignments and SIMD batches of one-to-one or one-to-many alignments.
 
-        `[link_text]` = `[![build status][1]]`
-        `[1]` is once again a reference to a link - this time an image, i.e. `[![build status](https://...)]
-        `![build status]` is the text that should be displayed if the linked resource (`[1]`) is not available
+## Build and test
 
-    `[![build status][1]][2]` hence means:
-    Show the picture linked under `[1]`. In case it cannot be displayed, show the text "build status" instead.
-    The picture, or alternative text, should link to `[2]`.
--->
+Use a C++20 compiler and CMake 3.14 or newer; the commands below need CMake 3.20
+or newer (`ctest --test-dir`). The existing Linux CI uses GCC and CMake 3.30.
+The first configure needs network access: CPM fetches the pinned SeqAn3 revision.
+No submodule initialization is needed. Optionally set `CPM_SOURCE_CACHE` to an
+absolute path to share downloads across build directories.
 
-<!--
-    This is the CI badge image:
-        `https://img.shields.io/github/workflow/status/` - we do not use GitHub's badges as they are not customisable.
-        `/rrahn/pairwise_aligner/` - owner/repository
-        `CI%20on%20Linux` - name of the workflow as encoded URL (e.g., whitespace = %20)
-        `master` - branch to show
-        `?style=flat&logo=github` - use a GitHub-style badge
-        `&label=pairwise_aligner%20CI` - text on the badge
-        `"Open GitHub actions page"` - this text will be shown on hover
--->
-[1]: https://img.shields.io/github/workflow/status/rrahn/pairwise_aligner/CI%20on%20Linux/master?style=flat&logo=github&label=pairwise_aligner%20CI "Open GitHub actions page"
-<!--
-    This is the CI badge link:
-        `https://github.com/rrahn/pairwise_aligner/actions` - actions page of owner(seqan)/repository(pairwise_aligner)
-        `?query=branch%3Amaster` - only show actions that ran on the mater branch
--->
-[2]: https://github.com/rrahn/pairwise_aligner/actions?query=branch%3Amaster
-<!--
-    This is the Codecov badge image:
-        Codecov offers badges: https://app.codecov.io/gh/rrahn/pairwise_aligner/settings/badge
-        While being logged in into Codecov, navigate to Settings->Badge and copy the markdown badge.
-        Copy the image part of the markdown badge here.
-    `"Open Codecov page"` - this text will be shown on hover
--->
-[3]: https://codecov.io/gh/rrahn/pairwise_aligner/branch/master/graph/badge.svg?token=V82JRCXF0K "Open Codecov page"
-<!--
-    This is the Codecov badge link:
-        Codecov offers badges: https://app.codecov.io/gh/rrahn/pairwise_aligner/settings/badge
-        While being logged in into Codecov, navigate to Settings->Badge and copy the markdown badge.
-        Copy the URL part of the markdown badge here.
--->
-[4]: https://codecov.io/gh/rrahn/pairwise_aligner
+```sh
+git clone https://github.com/rrahn/pairwise_aligner.git
+cd pairwise_aligner
+cmake -S . -B build/library
+cmake -S test/unit -B build/unit -DCMAKE_BUILD_TYPE=Release
+cmake --build build/unit --parallel 4
+ctest --test-dir build/unit --output-on-failure --no-tests=error
+```
 
-This is a library template for SeqAn developers contributing new algorithms or data structures to the SeqAn project.
-You can easily clone this repository and modify the existing code to your needs.
-It provides the elementary set-up for all SeqAn3 libraries in order to provide a consistent infrastructure.
+The root project exposes the `seqan::pairwise_aligner` CMake target for consumers.
+To build the benchmarks without running them:
 
-After cloning this repository, please rename all instances of `pairwise_aligner` or `PAIRWISE_ALIGNER` with the respective project name `<project_name>` in all files and also update corresponding file names.
-Note that for the SeqAn project we only accept header-only files.
+```sh
+cmake -S test/benchmark -B build/benchmark -DCMAKE_BUILD_TYPE=Release
+cmake --build build/benchmark --parallel 4
+```
 
-Instructions:
-1. clone this repository: `git clone --recurse-submodules https://github.com/rrahn/pairwise_aligner.git pairwise_aligner`
-2. rename all `pairwise_aligner` occurrences in all files and also all filenames with the `<project_name>`.
-3. create a build directory and visit it: `mkdir build && cd build`
-4. configure unit tests cmake: `cmake ../<project_name>/test/unit`
-5. build the unit tests: `make`
-6. run the unit tests: `ctest`
-
-Library structure:
-1. build_system: Defines cmake export target and manages installation of the library.
-2. doc: Contains the infrastructure necessary to build the API documentation.
-3. include: Contains the header files for your project.
-4. submodule: External git submodules this library depends on.
-5. test: The test directory containing a separate module for unit tests, benchmark tests, coverage tests, test data, header tests, and a cmake directory containing additional cmake files.
+See the [project roadmap](https://github.com/rrahn/pairwise_aligner/issues/32)
+for the planned move to seqan-simd and broader platform support.

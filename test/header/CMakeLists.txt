@@ -41,9 +41,9 @@ foreach (header ${header_files})
                                     "-DHEADER_COMPONENT=pairwise_aligner"
                                     "-DHEADER_SUB_TEST=${header_sub_test}"
                                     "-P"
-                                    "${PAIRWISE_ALIGNER_CLONE_DIR}/lib/seqan3/test/header/generate_header_source.cmake"
+                                    "${PAIRWISE_ALIGNER_SEQAN3_SOURCE_DIR}/test/header/generate_header_source.cmake"
                             DEPENDS "${header_base_path}/${header}"
-                                    "${PAIRWISE_ALIGNER_CLONE_DIR}/lib/seqan3/test/header/generate_header_source.cmake")
+                                    "${PAIRWISE_ALIGNER_SEQAN3_SOURCE_DIR}/test/header/generate_header_source.cmake")
 
         add_library (${header_target} OBJECT "${header_target_source}")
 

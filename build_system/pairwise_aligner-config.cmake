@@ -50,7 +50,7 @@
 #
 # ============================================================================
 
-cmake_minimum_required (VERSION 3.4...3.12)
+cmake_minimum_required (VERSION 3.14)
 
 # ----------------------------------------------------------------------------
 # Set initial variables
@@ -108,8 +108,6 @@ endmacro ()
 # Note that pairwise_aligner-config.cmake can be standalone and thus PAIRWISE_ALIGNER_CLONE_DIR might be empty.
 # * `PAIRWISE_ALIGNER_CLONE_DIR` was already found in pairwise_aligner-config-version.cmake
 # * `PAIRWISE_ALIGNER_INCLUDE_DIR` was already found in pairwise_aligner-config-version.cmake
-find_path (PAIRWISE_ALIGNER_SUBMODULES_DIR NAMES lib/seqan3 HINTS "${PAIRWISE_ALIGNER_CLONE_DIR}" "${PAIRWISE_ALIGNER_INCLUDE_DIR}/pairwise_aligner")
-
 if (PAIRWISE_ALIGNER_INCLUDE_DIR)
     config_print ("pairwise_aligner include dir found:   ${PAIRWISE_ALIGNER_INCLUDE_DIR}")
 else ()
@@ -117,21 +115,11 @@ else ()
 endif ()
 
 # ----------------------------------------------------------------------------
-# Detect if we are a clone of repository and if yes auto-add submodules
+# Detect if we are a clone of repository
 # ----------------------------------------------------------------------------
 
 if (PAIRWISE_ALIGNER_CLONE_DIR)
     config_print ("Detected as running from a repository checkout…")
-endif ()
-
-if (PAIRWISE_ALIGNER_SUBMODULES_DIR)
-    file (GLOB submodules ${PAIRWISE_ALIGNER_SUBMODULES_DIR}/lib/*/include)
-    foreach (submodule ${submodules})
-        if (IS_DIRECTORY ${submodule})
-            config_print ("  …adding submodule include:  ${submodule}")
-            set (PAIRWISE_ALIGNER_DEPENDENCY_INCLUDE_DIRS ${submodule} ${PAIRWISE_ALIGNER_DEPENDENCY_INCLUDE_DIRS})
-        endif ()
-    endforeach ()
 endif ()
 
 # ----------------------------------------------------------------------------
@@ -148,14 +136,14 @@ set (CMAKE_REQUIRED_FLAGS       ${CMAKE_CXX_FLAGS})
 # thread support (pthread, windows threads)
 # ----------------------------------------------------------------------------
 
-find_package (SeqAn3 REQUIRED HINTS ${CMAKE_CURRENT_LIST_DIR}/../lib/seqan3/build_system)
-
-if (SeqAn3_FOUND)
-    set (PAIRWISE_ALIGNER_LIBRARIES ${PAIRWISE_ALIGNER_LIBRARIES} seqan3::seqan3)
-    config_print ("Required dependency:                 SeqAn3 found.")
-else ()
-    config_error ("The required SeqAn3 library was marked as required, but wasn't found.")
+include ("${CMAKE_CURRENT_LIST_DIR}/fetch_seqan3.cmake")
+if (NOT TARGET seqan3::seqan3)
+    find_package (SeqAn3 REQUIRED CONFIG PATHS "${PAIRWISE_ALIGNER_SEQAN3_SOURCE_DIR}/build_system" NO_DEFAULT_PATH)
 endif ()
+
+set (PAIRWISE_ALIGNER_LIBRARIES ${PAIRWISE_ALIGNER_LIBRARIES} seqan3::seqan3)
+list (APPEND PAIRWISE_ALIGNER_DEPENDENCY_INCLUDE_DIRS "${PAIRWISE_ALIGNER_SEQAN3_SOURCE_DIR}/include")
+config_print ("Required dependency:                 SeqAn3 found.")
 
 # ----------------------------------------------------------------------------
 # Export targets

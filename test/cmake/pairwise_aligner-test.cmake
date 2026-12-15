@@ -30,8 +30,8 @@ option (PAIRWISE_ALIGNER_BENCHMARK_ALIGN_LOOPS "Pass -falign-loops=32 to the ben
 # Paths to folders.
 # ----------------------------------------------------------------------------
 
-find_path (SEQAN3_TEST_INCLUDE_DIR NAMES seqan3/test/tmp_directory.hpp HINTS "${CMAKE_CURRENT_LIST_DIR}/../../lib/seqan3/test/include/")
-find_path (PAIRWISE_ALIGNER_TEST_CMAKE_MODULE_DIR NAMES seqan3_test_component.cmake HINTS "${CMAKE_CURRENT_LIST_DIR}/../../lib/seqan3/test/cmake/")
+set (SEQAN3_TEST_INCLUDE_DIR "${PAIRWISE_ALIGNER_SEQAN3_SOURCE_DIR}/test/include")
+set (PAIRWISE_ALIGNER_TEST_CMAKE_MODULE_DIR "${PAIRWISE_ALIGNER_SEQAN3_SOURCE_DIR}/test/cmake")
 list(APPEND CMAKE_MODULE_PATH "${PAIRWISE_ALIGNER_TEST_CMAKE_MODULE_DIR}")
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_LIST_DIR}")
 
