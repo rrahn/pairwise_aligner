@@ -5,8 +5,8 @@ It supports individual alignments and SIMD batches of one-to-one or one-to-many 
 
 ## Build and test
 
-Use a C++20 compiler and CMake 3.14 or newer. The existing Linux CI uses GCC
-and CMake 3.30.
+Use a C++20 compiler and CMake 3.14 or newer; the commands below need CMake 3.20
+or newer (`ctest --test-dir`). The existing Linux CI uses GCC and CMake 3.30.
 The first configure needs network access: CPM fetches the pinned SeqAn3 revision.
 No submodule initialization is needed. Optionally set `CPM_SOURCE_CACHE` to an
 absolute path to share downloads across build directories.
