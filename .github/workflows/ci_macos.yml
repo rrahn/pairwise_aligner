@@ -52,10 +52,8 @@ jobs:
             build_type: RelWithDebInfo
 
     steps:
-      - name: Checkout SeqAn3
+      - name: Checkout
         uses: actions/checkout@v4
-        with:
-          submodules: recursive
 
       - name: Setup toolchain
         uses: seqan/actions/setup-toolchain@main

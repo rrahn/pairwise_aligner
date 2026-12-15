@@ -41,9 +41,8 @@ option(PAIRWISE_ALIGNER_VERCEL_PREVIEW_DOC "Is this a preview build by vercel.co
 if (PAIRWISE_ALIGNER_VERCEL_PREVIEW_DOC)
     set (PAIRWISE_ALIGNER_DOXYGEN_USE_MATHJAX "YES")
     set (PAIRWISE_ALIGNER_DOXYGEN_DOT_NUM_THREADS "2")
-    set (PAIRWISE_ALIGNER_DOXYFILE_OPTION_POWERED_BY_VERCEL "HTML_EXTRA_FILES       += ${PAIRWISE_ALIGNER_DOXYGEN_SOURCE_DIR}/lib/seqan3/test/documentation/.vercel/powered-by-vercel.svg")
     set (PAIRWISE_ALIGNER_FOOTER_HTML_OPTION_POWERED_BY_VERCEL
-         "<li class='footer'><a href='https://vercel.com/?utm_source=seqan&utm_campaign=oss'><img class='footer' src='$relpath^powered-by-vercel.svg' width='104' height='31' alt='Powered by Vercel'/></a></li>")
+         "<li class='footer'><a href='https://vercel.com/?utm_source=seqan&utm_campaign=oss'>Powered by Vercel</a></li>")
 endif ()
 
 ### Download and extract cppreference-doxygen-web.tag.xml for std:: documentation links
