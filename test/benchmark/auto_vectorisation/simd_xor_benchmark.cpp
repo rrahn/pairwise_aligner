@@ -45,3 +45,5 @@ void simd_xor(benchmark::State& state) {
 BENCHMARK_TEMPLATE(simd_xor, int32_t);
 BENCHMARK_TEMPLATE(simd_xor, int16_t);
 BENCHMARK_TEMPLATE(simd_xor, int8_t);
+
+BENCHMARK_MAIN();

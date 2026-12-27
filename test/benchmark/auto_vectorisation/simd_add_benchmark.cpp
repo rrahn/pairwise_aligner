@@ -126,3 +126,5 @@ BENCHMARK_TEMPLATE(simd_add_constant, int8_t);
 BENCHMARK_TEMPLATE(simd_add_constant_self, int32_t);
 BENCHMARK_TEMPLATE(simd_add_constant_self, int16_t);
 BENCHMARK_TEMPLATE(simd_add_constant_self, int8_t);
+
+BENCHMARK_MAIN();

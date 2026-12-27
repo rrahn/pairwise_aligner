@@ -45,3 +45,5 @@ void simd_max(benchmark::State& state) {
 BENCHMARK_TEMPLATE(simd_max, int32_t);
 BENCHMARK_TEMPLATE(simd_max, int16_t);
 BENCHMARK_TEMPLATE(simd_max, int8_t);
+
+BENCHMARK_MAIN();

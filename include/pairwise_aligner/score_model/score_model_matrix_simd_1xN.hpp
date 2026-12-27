@@ -92,7 +92,7 @@ public:
                      interleaved_profile_t const & profile) const noexcept
     {
         // Upcasting the index scores to the score type.
-        return last_diagonal + profile[value1];
+        return last_diagonal + static_cast<score_type>(profile[value1]);
     }
 
     // TODO: Refactor into separate factory CPO.

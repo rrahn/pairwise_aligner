@@ -23,7 +23,7 @@ void simd_multiply(benchmark::State& state) {
     simd_type a{};
     simd_type b{};
 
-    for (size_t i = 0; i < simd_type::size; ++i)
+    for (size_t i = 0; i < simd_type::size_v; ++i)
     {
         a[i] = (std::rand() % (sizeof(score_t) << 3));
         b[i] = (std::rand() % (sizeof(score_t) << 3));
@@ -35,7 +35,7 @@ void simd_multiply(benchmark::State& state) {
     }
 
     int32_t score{};
-    for (size_t i = 0; i < simd_type::size; ++i)
+    for (size_t i = 0; i < simd_type::size_v; ++i)
         score += c[i];
 
     state.counters["score"] = score;
@@ -49,7 +49,7 @@ void simd_multiply_self(benchmark::State& state) {
     simd_type a{};
     simd_type b{};
 
-    for (size_t i = 0; i < simd_type::size; ++i)
+    for (size_t i = 0; i < simd_type::size_v; ++i)
     {
         a[i] = (std::rand() % (sizeof(score_t) << 3));
         b[i] = (std::rand() % (sizeof(score_t) << 3));
@@ -60,7 +60,7 @@ void simd_multiply_self(benchmark::State& state) {
     }
 
     int32_t score{};
-    for (size_t i = 0; i < simd_type::size; ++i)
+    for (size_t i = 0; i < simd_type::size_v; ++i)
         score += a[i];
 
     state.counters["score"] = score;
@@ -74,7 +74,7 @@ void simd_multiply_constant(benchmark::State& state) {
     simd_type a{};
     score_t constant = (std::rand() % (sizeof(score_t) << 3));
 
-    for (size_t i = 0; i < simd_type::size; ++i)
+    for (size_t i = 0; i < simd_type::size_v; ++i)
         a[i] = (std::rand() % (sizeof(score_t) << 3));
 
     simd_type c{};
@@ -83,7 +83,7 @@ void simd_multiply_constant(benchmark::State& state) {
     }
 
     int32_t score{};
-    for (size_t i = 0; i < simd_type::size; ++i)
+    for (size_t i = 0; i < simd_type::size_v; ++i)
         score += c[i];
 
     state.counters["score"] = score;
@@ -97,7 +97,7 @@ void simd_multiply_constant_self(benchmark::State& state) {
     simd_type a{};
     score_t constant = (std::rand() % (sizeof(score_t) << 3));
 
-    for (size_t i = 0; i < simd_type::size; ++i)
+    for (size_t i = 0; i < simd_type::size_v; ++i)
         a[i] = (std::rand() % (sizeof(score_t) << 3));
 
     for (auto _ : state) {
@@ -105,7 +105,7 @@ void simd_multiply_constant_self(benchmark::State& state) {
     }
 
     int32_t score{};
-    for (size_t i = 0; i < simd_type::size; ++i)
+    for (size_t i = 0; i < simd_type::size_v; ++i)
         score += a[i];
 
     state.counters["score"] = score;
@@ -127,3 +127,5 @@ BENCHMARK_TEMPLATE(simd_multiply_constant, int8_t);
 BENCHMARK_TEMPLATE(simd_multiply_constant_self, int32_t);
 BENCHMARK_TEMPLATE(simd_multiply_constant_self, int16_t);
 BENCHMARK_TEMPLATE(simd_multiply_constant_self, int8_t);
+
+BENCHMARK_MAIN();

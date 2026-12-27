@@ -24,7 +24,7 @@ void simd_compare_and_blend(benchmark::State& state) {
     simd_type t{};
     simd_type f{};
 
-    for (size_t i = 0; i < simd_type::size; ++i)
+    for (size_t i = 0; i < simd_type::size_v; ++i)
     {
         a[i] = (std::rand() % (sizeof(score_t) << 3));
         b[i] = (std::rand() % (sizeof(score_t) << 3));
@@ -38,7 +38,7 @@ void simd_compare_and_blend(benchmark::State& state) {
     }
 
     int32_t score{};
-    for (size_t i = 0; i < simd_type::size; ++i)
+    for (size_t i = 0; i < simd_type::size_v; ++i)
         score += c[i];
 
     state.counters["score"] = score;
@@ -48,3 +48,5 @@ void simd_compare_and_blend(benchmark::State& state) {
 BENCHMARK_TEMPLATE(simd_compare_and_blend, int32_t);
 BENCHMARK_TEMPLATE(simd_compare_and_blend, int16_t);
 BENCHMARK_TEMPLATE(simd_compare_and_blend, int8_t);
+
+BENCHMARK_MAIN();

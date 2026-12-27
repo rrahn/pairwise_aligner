@@ -20,7 +20,7 @@ void simd_downcast_auto(benchmark::State& state) {
     namespace pa = seqan::pairwise_aligner;
 
     using lo_simd_t = pa::simd_score<lo_score_t>;
-    constexpr size_t size = lo_simd_t::size;
+    constexpr size_t size = lo_simd_t::size_v;
     using hi_simd_t = pa::simd_score<hi_score_t, size>;
 
     hi_simd_t a{};
@@ -47,3 +47,5 @@ BENCHMARK_TEMPLATE(simd_downcast_auto, int32_t, int16_t);
 BENCHMARK_TEMPLATE(simd_downcast_auto, uint16_t, uint8_t);
 BENCHMARK_TEMPLATE(simd_downcast_auto, uint32_t, uint8_t);
 BENCHMARK_TEMPLATE(simd_downcast_auto, uint32_t, uint16_t);
+
+BENCHMARK_MAIN();

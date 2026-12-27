@@ -165,3 +165,5 @@ BENCHMARK_CAPTURE(alphabet_conversion_simd, printable_char, printable_symbols)->
 BENCHMARK_CAPTURE(alphabet_conversion_seqan3, dna5, dna5_symbols, seqan3::dna5{})->Arg(100)->Arg(250)->Arg(500)->Arg(1000);
 BENCHMARK_CAPTURE(alphabet_conversion_seqan3, aa20, aa20_symbols, seqan3::aa20{})->Arg(100)->Arg(250)->Arg(500)->Arg(1000);
 BENCHMARK_CAPTURE(alphabet_conversion_seqan3, aa27, aa27_symbols, seqan3::aa27{})->Arg(100)->Arg(250)->Arg(500)->Arg(1000);
+
+BENCHMARK_MAIN();
