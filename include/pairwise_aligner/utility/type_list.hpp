@@ -12,9 +12,8 @@
 
 #pragma once
 
-#include <seqan3/utility/type_list/type_list.hpp>
-#include <seqan3/utility/type_list/traits.hpp>
-#include <seqan3/utility/type_pack/traits.hpp>
+#include <cstddef>
+#include <tuple>
 
 namespace seqan::pairwise_aligner
 {
@@ -71,6 +70,25 @@ struct concat_type_lists<first_list_t<first_list_types...>, second_list_t<second
 
 template <typename... list_types>
 using concat_type_lists_t = typename concat_type_lists<list_types...>::type;
+
+namespace detail
+{
+template <std::ptrdiff_t idx, typename... types>
+using pack_at = std::tuple_element_t<static_cast<size_t>(idx), std::tuple<types...>>;
+
+template <template <typename> typename pred_t, typename... types>
+constexpr std::ptrdiff_t pack_find_if_impl() noexcept
+{
+    bool const matches[] = {static_cast<bool>(pred_t<types>::value)..., false};
+    for (size_t i = 0; i < sizeof...(types); ++i) {
+        if (matches[i]) return static_cast<std::ptrdiff_t>(i);
+    }
+    return -1;
+}
+
+template <template <typename> typename pred_t, typename... types>
+inline constexpr std::ptrdiff_t pack_find_if = pack_find_if_impl<pred_t, types...>();
+} // namespace detail
 
 } // inline namespace v1
 }  // namespace seqan::pairwise_aligner

@@ -15,7 +15,7 @@
 #include <cassert>
 #include <concepts>
 
-#include <seqan3/utility/container/aligned_allocator.hpp>
+#include <seqan/simd/aligned_allocator.hpp>
 
 #include <pairwise_aligner/simd/simd_base.hpp>
 #include <pairwise_aligner/simd/simd_rank_selector.hpp>
@@ -92,7 +92,7 @@ public:
                      interleaved_profile_t const & profile) const noexcept
     {
         // Upcasting the index scores to the score type.
-        return last_diagonal + profile[value1];
+        return last_diagonal + static_cast<score_type>(profile[value1]);
     }
 
     // TODO: Refactor into separate factory CPO.
@@ -112,9 +112,9 @@ class _score_model_matrix_simd_1xN<score_t, dimension>::type::_interleaved_subst
 
     static constexpr size_t min_align_v = std::max<size_t>(alignof(index_t), 16);
 
-    using interleaved_scores_t = std::vector<index_t, seqan3::aligned_allocator<index_t, min_align_v>>;
+    using interleaved_scores_t = std::vector<index_t, seqan::simd::aligned_allocator<index_t, min_align_v>>;
     using profile_t = std::vector<interleaved_scores_t,
-                                  seqan3::aligned_allocator<interleaved_scores_t, min_align_v>>;
+                                  seqan::simd::aligned_allocator<interleaved_scores_t, min_align_v>>;
 
     struct proxy_reference
     {

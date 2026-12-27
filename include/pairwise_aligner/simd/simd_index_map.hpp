@@ -17,8 +17,8 @@
 #include <ranges>
 #include <type_traits>
 
-#include <seqan3/utility/type_traits/lazy_conditional.hpp>
-#include <seqan3/utility/views/slice.hpp>
+#include <pairwise_aligner/utility/lazy_conditional.hpp>
+#include <pairwise_aligner/utility/slice_view.hpp>
 
 #include <pairwise_aligner/simd/simd_base.hpp>
 // #include <pairwise_aligner/simd/simd_selector_sse4.hpp>
@@ -70,7 +70,7 @@ public:
         assert(std::ranges::distance(data) == size_v);
 
         std::ranges::for_each(std::views::iota(0, select_count), [&] (std::ptrdiff_t const cycle) {
-            _data[cycle] = select_strategy_t::load(seqan3::views::slice(data,
+            _data[cycle] = select_strategy_t::load(seqan::pairwise_aligner::detail::slice(data,
                                                                         cycle * elements_per_select,
                                                                         (cycle + 1) * elements_per_select));
         });

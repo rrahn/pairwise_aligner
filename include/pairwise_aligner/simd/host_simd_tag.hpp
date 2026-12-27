@@ -14,8 +14,8 @@
 
 #include <cinttypes>
 
-#include <seqan3/utility/simd/concept.hpp>
-#include <seqan3/utility/simd/simd_traits.hpp>
+#include <seqan/simd/concept.hpp>
+#include <seqan/simd/simd_traits.hpp>
 
 namespace seqan::pairwise_aligner
 {
@@ -30,9 +30,9 @@ struct host_simd_tag
     static constexpr std::size_t width = _width;
 };
 
-template <seqan3::simd::simd_concept host_simd_t>
-using host_simd_tag_t = host_simd_tag<seqan3::simd::simd_traits<host_simd_t>::length,
-                                      seqan3::simd::simd_traits<host_simd_t>::max_length>;
+template <seqan::simd::simd_concept host_simd_t>
+using host_simd_tag_t = host_simd_tag<seqan::simd::simd_traits<host_simd_t>::length,
+                                      seqan::simd::simd_traits<host_simd_t>::max_length>;
 
 } // namespace simd::detail
 } // inline namespace v1

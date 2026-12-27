@@ -15,8 +15,8 @@ set (PAIRWISE_ALIGNER_BENCHMARK_MIN_TIME "1"
 
 macro (pairwise_aligner_benchmark benchmark_cpp)
     file (RELATIVE_PATH benchmark "${CMAKE_SOURCE_DIR}" "${CMAKE_CURRENT_LIST_DIR}/${benchmark_cpp}")
-    seqan3_test_component (target "${benchmark}" TARGET_NAME)
-    seqan3_test_component (test_name "${benchmark}" TEST_NAME)
+    pairwise_aligner_test_component (target "${benchmark}" TARGET_NAME)
+    pairwise_aligner_test_component (test_name "${benchmark}" TEST_NAME)
 
     add_executable (${target} ${benchmark_cpp})
     target_link_libraries (${target} seqan::pairwise_aligner::test::performance)
@@ -27,7 +27,7 @@ macro (pairwise_aligner_benchmark benchmark_cpp)
     unset (test_name)
 endmacro ()
 
-seqan3_require_ccache ()
-seqan3_require_benchmark ()
+pairwise_aligner_require_ccache ()
+pairwise_aligner_require_benchmark ()
 
 add_subdirectories ()

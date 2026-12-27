@@ -13,7 +13,10 @@
 #pragma once
 
 #include <cassert>
+#include <functional>
 #include <tuple>
+
+#include <pairwise_aligner/utility/slice_view.hpp>
 
 #include <pairwise_aligner/matrix/dp_matrix_state_handle.hpp>
 #include <pairwise_aligner/type_traits.hpp>
@@ -69,7 +72,7 @@ public:
                                             base_t::dp_column(),
                                             base_t::dp_row()[0],
                                             base_t::column_sequence(),
-                                            seqan3::views::slice(base_t::row_sequence(), 0, 1),
+                                            seqan::pairwise_aligner::detail::slice(base_t::row_sequence(), 0, 1),
                                             base_t::substitution_model(),
                                             base_t::tracker()
                                         ))>
@@ -82,7 +85,7 @@ public:
                             base_t::dp_column(),
                             base_t::dp_row()[index],
                             base_t::column_sequence(),
-                            seqan3::views::slice(base_t::row_sequence(), row_offset, row_offset + row_chunk_size),
+                            seqan::pairwise_aligner::detail::slice(base_t::row_sequence(), row_offset, row_offset + row_chunk_size),
                             base_t::substitution_model(),
                             base_t::tracker()
                         ));

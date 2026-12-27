@@ -12,7 +12,9 @@
 
 #pragma once
 
-// #include <seqan3/utility/views/slice.hpp>
+#include <algorithm>
+
+// #include <pairwise_aligner/utility/slice_view.hpp>
 
 // #include <pairwise_aligner/matrix/dp_matrix_data_handle.hpp>
 #include <pairwise_aligner/matrix/dp_matrix_state_handle.hpp>
@@ -109,7 +111,7 @@ namespace dp_matrix {
 //     constexpr auto row_sequence() const noexcept
 //     {
 //         size_t const sequence_offset = row_sequence_offset();
-//         return seqan3::views::slice(_dp_block.row_sequence(), sequence_offset, sequence_offset + lane_width);
+//         return detail::slice(_dp_block.row_sequence(), sequence_offset, sequence_offset + lane_width);
 //     }
 
 // protected:

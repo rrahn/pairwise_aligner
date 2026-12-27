@@ -84,7 +84,7 @@ struct traits
     using score_model_type = score_model_matrix_simd_1xN<score_type, dimension>;
 
     template <typename cell_t>
-    using buffer_t = std::vector<cell_t, seqan3::aligned_allocator<cell_t, alignof(cell_t)>>;
+    using buffer_t = std::vector<cell_t, seqan::simd::aligned_allocator<cell_t, alignof(cell_t)>>;
 
     template <typename dp_vector_t>
     using dp_vector_column_type = dp_vector_bulk<dp_vector_t, score_type>;

@@ -16,6 +16,7 @@
 
 #include <algorithm>
 #include <concepts>
+#include <functional>
 #include <type_traits>
 
 #include <pairwise_aligner/simd/host_simd_tag.hpp>
@@ -60,7 +61,7 @@ struct add_saturated : protected converter
         requires ((width == 1) && (size == width))
     simd_t operator()(simd_t const & a, simd_t const & b, host_simd_tag<size, width> const &) const noexcept
     {
-        using scalar_t = typename seqan3::simd::simd_traits<simd_t>::scalar_type;
+        using scalar_t = typename seqan::simd::simd_traits<simd_t>::scalar_type;
         using operation_result_t = decltype(a[0] + b[0]);
         return simd_t{static_cast<scalar_t>(std::clamp<operation_result_t>(a[0] + b[0], std::numeric_limits<scalar_t>::lowest(), std::numeric_limits<scalar_t>::max()))};
     }
@@ -69,7 +70,7 @@ struct add_saturated : protected converter
         requires ((width != 1) && (size == width) || (size == (width >> 1)))
     simd_t operator()(simd_t const & a, simd_t const & b, host_simd_tag<size, width> const & tag) const noexcept
     {
-        using scalar_t = typename seqan3::simd::simd_traits<simd_t>::scalar_type;
+        using scalar_t = typename seqan::simd::simd_traits<simd_t>::scalar_type;
         constexpr bool is_signed = std::is_signed_v<scalar_t>;
         if constexpr (is_signed)
             return add_saturated_signed(a, b, tag);
@@ -175,7 +176,7 @@ struct subtract_saturated : protected converter
         requires ((width == 1) && (size == width))
     simd_t operator()(simd_t const & a, simd_t const & b, host_simd_tag<size, width> const &) const noexcept
     {
-        using scalar_t = typename seqan3::simd::simd_traits<simd_t>::scalar_type;
+        using scalar_t = typename seqan::simd::simd_traits<simd_t>::scalar_type;
         using operation_result_t = decltype(a[0] + b[0]);
         return simd_t{static_cast<scalar_t>(std::clamp<operation_result_t>(a[0] - b[0], std::numeric_limits<scalar_t>::lowest(), std::numeric_limits<scalar_t>::max()))};
     }
@@ -184,7 +185,7 @@ struct subtract_saturated : protected converter
         requires ((width != 1) && (size == width) || (size == (width >> 1)))
     simd_t operator()(simd_t const & a, simd_t const & b, host_simd_tag<size, width> const & tag) const noexcept
     {
-        using scalar_t = typename seqan3::simd::simd_traits<simd_t>::scalar_type;
+        using scalar_t = typename seqan::simd::simd_traits<simd_t>::scalar_type;
         constexpr bool is_signed = std::is_signed_v<scalar_t>;
         if constexpr (is_signed)
             return sub_saturated_signed(a, b, tag);

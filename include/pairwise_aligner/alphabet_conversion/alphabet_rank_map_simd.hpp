@@ -18,7 +18,7 @@
 #include <ranges>
 #include <vector>
 
-#include <seqan3/utility/container/aligned_allocator.hpp>
+#include <seqan/simd/aligned_allocator.hpp>
 
 #include <pairwise_aligner/simd/simd_rank_selector.hpp>
 
@@ -81,7 +81,7 @@ public:
 
         // Resize the map to hold all ranks.
         size_t const rank_width = (simd_from_t::size_v + max_rank_range - 1) / simd_from_t::size_v;
-        std::vector<simd_from_t, seqan3::aligned_allocator<simd_from_t, alignof(simd_from_t)>> ranks{};
+        std::vector<simd_from_t, seqan::simd::aligned_allocator<simd_from_t, alignof(simd_from_t)>> ranks{};
         ranks.resize(rank_width, simd_from_t{static_cast<scalar_from_t>(-1)});
 
         // Fill rank map.

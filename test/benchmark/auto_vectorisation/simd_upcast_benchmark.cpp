@@ -9,7 +9,7 @@
 
 #include <ranges>
 #include <string_view>
-#include <seqan3/utility/simd/all.hpp>
+#include <seqan/simd/all.hpp>
 
 #include <pairwise_aligner/simd/simd_score_type.hpp>
 
@@ -20,7 +20,7 @@ void simd_upcast_auto(benchmark::State& state) {
     namespace pa = seqan::pairwise_aligner;
 
     using lo_simd_t = pa::simd_score<lo_score_t>;
-    constexpr size_t size = lo_simd_t::size;
+    constexpr size_t size = lo_simd_t::size_v;
     using hi_simd_t = pa::simd_score<hi_score_t, size>;
 
     lo_simd_t a{};
@@ -46,7 +46,7 @@ void simd_upcast_auto(benchmark::State& state) {
 //     namespace pa = seqan::pairwise_aligner;
 
 //     constexpr size_t size = 32;
-//     using simd_type = seqan3::simd_type_t<score_t, size>;
+//     using simd_type = seqan::simd::simd_type_t<score_t, size>;
 //     simd_type a{};
 //     simd_type b{};
 
@@ -79,3 +79,5 @@ BENCHMARK_TEMPLATE(simd_upcast_auto, uint16_t, uint32_t);
 // BENCHMARK_TEMPLATE(simd_add_intrinsics, int32_t);
 // BENCHMARK_TEMPLATE(simd_add_intrinsics, int16_t);
 // BENCHMARK_TEMPLATE(simd_add_intrinsics, int8_t);
+
+BENCHMARK_MAIN();

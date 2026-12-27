@@ -18,6 +18,7 @@
 #include <memory>
 #include <optional>
 #include <ranges>
+#include <vector>
 
 #include <pairwise_aligner/result/aligner_result_bulk.hpp>
 

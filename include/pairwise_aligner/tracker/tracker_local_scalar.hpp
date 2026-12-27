@@ -12,6 +12,9 @@
 
 #pragma once
 
+#include <algorithm>
+#include <limits>
+
 #include <pairwise_aligner/configuration/end_gap_policy.hpp>
 
 namespace seqan::pairwise_aligner

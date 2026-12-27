@@ -46,8 +46,8 @@ macro (pairwise_aligner_test unit_test_cpp)
     cmake_parse_arguments(PAIRWISE_ALIGNER_TEST "" "" "CYCLIC_DEPENDING_INCLUDES" ${ARGN})
 
     file (RELATIVE_PATH unit_test "${CMAKE_SOURCE_DIR}" "${CMAKE_CURRENT_LIST_DIR}/${unit_test_cpp}")
-    seqan3_test_component (target "${unit_test}" TARGET_NAME)
-    seqan3_test_component (test_name "${unit_test}" TEST_NAME)
+    pairwise_aligner_test_component (target "${unit_test}" TARGET_NAME)
+    pairwise_aligner_test_component (test_name "${unit_test}" TEST_NAME)
 
     add_executable (${target} ${unit_test_cpp})
     target_link_libraries (${target} seqan::pairwise_aligner::test::unit)
@@ -64,7 +64,7 @@ macro (pairwise_aligner_test unit_test_cpp)
     unset (test_name)
 endmacro ()
 
-seqan3_require_ccache ()
-seqan3_require_test ()
+pairwise_aligner_require_ccache ()
+pairwise_aligner_require_test ()
 
 add_subdirectories ()

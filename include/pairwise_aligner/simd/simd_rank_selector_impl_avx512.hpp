@@ -17,10 +17,11 @@
 #include <bit>
 #include <ranges>
 #include <utility>
+#include <vector>
 
-#include <seqan3/utility/detail/bits_of.hpp>
-#include <seqan3/utility/container/aligned_allocator.hpp>
-#include <seqan3/utility/type_traits/basic.hpp>
+#include <climits>
+#include <seqan/simd/aligned_allocator.hpp>
+
 
 #include <pairwise_aligner/simd/simd_base.hpp>
 
@@ -48,7 +49,7 @@ protected:
     using scalar_t = typename key_t::value_type;
     using native_key_t = typename key_t::native_simd_type;
     using split_key_t = std::pair<key_t, key_t>;
-    using rank_map_t = std::vector<split_key_t, seqan3::aligned_allocator<split_key_t, alignof(key_t)>>;
+    using rank_map_t = std::vector<split_key_t, seqan::simd::aligned_allocator<split_key_t, alignof(key_t)>>;
 
     template <std::ranges::random_access_range ranks_t>
         requires (std::ranges::range_value_t<ranks_t>::size_v == key_t::size_v)
@@ -97,7 +98,7 @@ private:
 
     static __m512i rotate_right(__m512i const & index) noexcept
     {
-        return _mm512_ror_epi64(index, seqan3::detail::bits_of<scalar_t>);
+        return _mm512_ror_epi64(index, (sizeof(scalar_t) * CHAR_BIT));
     }
 
     static key_t select_rank_for_impl(split_key_t const & ranks, key_t const & key_low, key_t const & key_high)

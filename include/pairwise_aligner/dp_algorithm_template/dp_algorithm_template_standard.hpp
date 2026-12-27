@@ -14,7 +14,7 @@
 
 #include <ranges>
 
-#include <seqan3/utility/views/slice.hpp>
+#include <pairwise_aligner/utility/slice_view.hpp>
 
 #include <pairwise_aligner/dp_algorithm_template/dp_algorithm_template_base.hpp>
 #include <pairwise_aligner/matrix/dp_matrix_cpo.hpp>
@@ -52,7 +52,7 @@ protected:
         auto matrix = base_t::initialise_dp_matrix(dp_column, dp_row, transformed_seq1, transformed_seq2);
         // auto tracker = base_t::initialise_tracker();
 
-        // using block_sequence1_t = decltype(seqan3::views::slice(transformed_seq1, 0, 1));
+        // using block_sequence1_t = decltype(detail::slice(transformed_seq1, 0, 1));
         // using block_sequence1_collection_t = std::vector<block_sequence1_t>;
 
         // block_sequence1_collection_t block_sequences1{};
@@ -62,7 +62,7 @@ protected:
         //     size_t offset = 0;
         //     std::ranges::for_each(std::views::iota(0ull, dp_column.size()), [&] (size_t const index) {
         //         size_t const column_size = dp_column[index].size() - 1;
-        //         block_sequences1.emplace_back(seqan3::views::slice(transformed_seq1, offset, offset + column_size));
+        //         block_sequences1.emplace_back(detail::slice(transformed_seq1, offset, offset + column_size));
         //         offset += column_size;
         //     });
         // }
@@ -73,7 +73,7 @@ protected:
 
         for (std::ptrdiff_t column_idx = 0; column_idx < dp_matrix::column_count(matrix); ++column_idx) {
             // size_t const row_size = dp_row[column_idx].size() - 1;
-            // auto block_sequence2 = seqan3::views::slice(transformed_seq2, row_offset, row_offset + row_size);
+            // auto block_sequence2 = detail::slice(transformed_seq2, row_offset, row_offset + row_size);
             auto current_column = dp_matrix::column_at(matrix, column_idx);
             // dp_column,
             //                                        dp_row[column_idx],

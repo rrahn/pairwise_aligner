@@ -15,9 +15,9 @@
 #include <array>
 #include <concepts>
 
-#include <seqan3/utility/simd/algorithm.hpp>
-#include <seqan3/utility/simd/simd_traits.hpp>
-#include <seqan3/utility/simd/simd.hpp>
+#include <seqan/simd/algorithm.hpp>
+#include <seqan/simd/simd_traits.hpp>
+#include <seqan/simd/simd.hpp>
 
 #include <pairwise_aligner/simd/simd_base.hpp>
 #include <pairwise_aligner/simd/simd_convert.hpp>
@@ -32,10 +32,10 @@ class alignas(detail::max_simd_size) simd_mask : protected detail::simd_convert_
 {
 private:
     using base_t = detail::simd_convert_base;
-    using native_simd_t = seqan3::simd::simd_type_t<score_t>;
-    using native_mask_t = typename seqan3::simd_traits<native_simd_t>::mask_type;
+    using native_simd_t = seqan::simd::simd_type_t<score_t>;
+    using native_mask_t = typename seqan::simd::simd_traits<native_simd_t>::mask_type;
 
-    static constexpr size_t native_simd_size = seqan3::simd_traits<native_simd_t>::length;
+    static constexpr size_t native_simd_size = seqan::simd::simd_traits<native_simd_t>::length;
     static constexpr size_t native_simd_count = simd_size / native_simd_size;
 
     template <typename, size_t, template <typename> typename ...>

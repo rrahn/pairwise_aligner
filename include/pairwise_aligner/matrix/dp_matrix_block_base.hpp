@@ -12,6 +12,11 @@
 
 #pragma once
 
+#include <algorithm>
+#include <functional>
+
+#include <pairwise_aligner/utility/slice_view.hpp>
+
 #include <pairwise_aligner/matrix/dp_matrix_state_handle.hpp>
 
 namespace seqan::pairwise_aligner
@@ -56,7 +61,7 @@ protected:
     constexpr auto row_slice_at(std::ptrdiff_t const index) const noexcept
     {
         std::ptrdiff_t const row_offset = lane_width * std::max<std::ptrdiff_t>(0, index);
-        return seqan3::views::slice(base_t::row_sequence(), row_offset, row_offset + lane_width);
+        return seqan::pairwise_aligner::detail::slice(base_t::row_sequence(), row_offset, row_offset + lane_width);
     }
 
     template <typename ...args_t>

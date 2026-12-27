@@ -16,9 +16,9 @@
 #include <concepts>
 #include <iomanip>
 
-#include <seqan3/utility/simd/algorithm.hpp>
-#include <seqan3/utility/simd/simd_traits.hpp>
-#include <seqan3/utility/simd/simd.hpp>
+#include <seqan/simd/algorithm.hpp>
+#include <seqan/simd/simd_traits.hpp>
+#include <seqan/simd/simd.hpp>
 
 #include <pairwise_aligner/simd/concept.hpp>
 #include <pairwise_aligner/simd/simd_base.hpp>
@@ -49,9 +49,9 @@ private:
     // using saturated_base_t = saturated_score<simd_score<score_t, simd_size>>;
     using type = simd_score_base<score_t, simd_size, policies_t...>;
     using base_t = simd_convert_base;
-    using native_simd_t = seqan3::simd::simd_type_t<score_t>;
+    using native_simd_t = seqan::simd::simd_type_t<score_t>;
 
-    static constexpr size_t native_simd_size = seqan3::simd_traits<native_simd_t>::length;
+    static constexpr size_t native_simd_size = seqan::simd::simd_traits<native_simd_t>::length;
     static constexpr size_t native_simd_count = simd_size / native_simd_size;
     static constexpr bool is_native = native_simd_count == 1;
 
@@ -87,7 +87,7 @@ public:
     constexpr explicit simd_score_base(score_t const initial_score) noexcept
     {
         apply([&] (native_simd_t & native_simd_chunk) {
-            native_simd_chunk = seqan3::simd::fill<native_simd_t>(initial_score);
+            native_simd_chunk = seqan::simd::fill<native_simd_t>(initial_score);
         }, values);
     }
 
@@ -142,7 +142,7 @@ public:
     constexpr void load(value_type const * mem_address) noexcept
     {
         apply([&] (native_simd_t & native_simd_chunk) {
-            native_simd_chunk = seqan3::simd::load<native_simd_t>(mem_address);
+            native_simd_chunk = seqan::simd::load<native_simd_t>(mem_address);
             mem_address += native_simd_size; // move the pointer to the next element to load.
         }, values);
     }
@@ -150,7 +150,7 @@ public:
     constexpr void store(value_type * mem_address) const noexcept
     {
         apply([&] (native_simd_t const & native_simd_chunk) {
-            seqan3::simd::store(mem_address, native_simd_chunk);
+            seqan::simd::store(mem_address, native_simd_chunk);
             mem_address += native_simd_size; // move the pointer to the next element to store.
         }, values);
     }
@@ -333,7 +333,7 @@ public:
     constexpr type operator<<(uint32_t const shift) const noexcept
         requires (sizeof(score_t) == 1)
     {
-        using native_simd_epu16_t = seqan3::simd::simd_type_t<uint16_t>;
+        using native_simd_epu16_t = seqan::simd::simd_type_t<uint16_t>;
         type tmp{};
         apply([shift] (native_simd_t & res, native_simd_t const & left) {
             res = reinterpret_cast<native_simd_t>(reinterpret_cast<native_simd_epu16_t const &>(left) << shift);

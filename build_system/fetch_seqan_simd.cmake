@@ -10,8 +10,8 @@ if (NOT COMMAND CPMAddPackage)
     include ("${_cpm_file}")
 endif ()
 
-CPMAddPackage (NAME SeqAn3
-               GITHUB_REPOSITORY seqan/seqan3
-               GIT_TAG abcad130a70b86f2286ed0d80ef7bf3de3fc1e39
-               DOWNLOAD_ONLY YES)
-set (PAIRWISE_ALIGNER_SEQAN3_SOURCE_DIR "${SeqAn3_SOURCE_DIR}")
+CPMAddPackage (NAME seqan-simd
+               GITHUB_REPOSITORY rrahn/seqan-simd
+               GIT_TAG a34fc0146ed41efa22ac90195a9aae7177bcc79c
+               OPTIONS "SEQAN_SIMD_BUILD_TESTS OFF" "SEQAN_SIMD_INSTALL OFF")
+set (PAIRWISE_ALIGNER_SEQAN_SIMD_SOURCE_DIR "${seqan-simd_SOURCE_DIR}")

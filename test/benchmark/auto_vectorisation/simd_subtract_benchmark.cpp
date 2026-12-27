@@ -9,7 +9,7 @@
 
 #include <ranges>
 #include <string_view>
-#include <seqan3/utility/simd/all.hpp>
+#include <seqan/simd/all.hpp>
 
 #include <pairwise_aligner/simd/simd_score_type.hpp>
 
@@ -70,7 +70,7 @@ template <typename score_t>
 void simd_subtract_constant(benchmark::State& state) {
     namespace pa = seqan::pairwise_aligner;
 
-    using simd_type = seqan3::simd_type_t<score_t, size>;
+    using simd_type = seqan::simd::simd_type_t<score_t, size>;
     simd_type a{};
     score_t constant = (std::rand() % (sizeof(score_t) << 3));
 
@@ -93,7 +93,7 @@ template <typename score_t>
 void simd_subtract_constant_self(benchmark::State& state) {
     namespace pa = seqan::pairwise_aligner;
 
-    using simd_type = seqan3::simd_type_t<score_t, size>;
+    using simd_type = seqan::simd::simd_type_t<score_t, size>;
     simd_type a{};
     score_t constant = (std::rand() % (sizeof(score_t) << 3));
 
@@ -127,3 +127,5 @@ BENCHMARK_TEMPLATE(simd_subtract_constant, int8_t);
 BENCHMARK_TEMPLATE(simd_subtract_constant_self, int32_t);
 BENCHMARK_TEMPLATE(simd_subtract_constant_self, int16_t);
 BENCHMARK_TEMPLATE(simd_subtract_constant_self, int8_t);
+
+BENCHMARK_MAIN();

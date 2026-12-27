@@ -14,6 +14,8 @@
 
 #include <immintrin.h>
 
+#include <array>
+
 #include <pairwise_aligner/simd/simd_base.hpp>
 
 namespace seqan::pairwise_aligner
@@ -27,16 +29,16 @@ class simd_convert_base
 private:
 
     template <typename simd_t>
-    static constexpr bool has_8_bit_packing = seqan3::simd_traits<simd_t>::length ==
-                                                    seqan3::simd_traits<simd_t>::max_length;
+    static constexpr bool has_8_bit_packing = seqan::simd::simd_traits<simd_t>::length ==
+                                                    seqan::simd::simd_traits<simd_t>::max_length;
 
     template <typename simd_t>
-    static constexpr bool has_16_bit_packing = seqan3::simd_traits<simd_t>::length ==
-                                                    seqan3::simd_traits<simd_t>::max_length / 2;
+    static constexpr bool has_16_bit_packing = seqan::simd::simd_traits<simd_t>::length ==
+                                                    seqan::simd::simd_traits<simd_t>::max_length / 2;
 
     template <typename simd_t>
-    static constexpr bool has_32_bit_packing = seqan3::simd_traits<simd_t>::length ==
-                                                    seqan3::simd_traits<simd_t>::max_length / 4;
+    static constexpr bool has_32_bit_packing = seqan::simd::simd_traits<simd_t>::length ==
+                                                    seqan::simd::simd_traits<simd_t>::max_length / 4;
 
 public:
 
@@ -50,7 +52,7 @@ public:
         } else { // try auto-vectorisation.
             merge_into_auto(target,
                             source_array,
-                            std::make_index_sequence<seqan3::simd_traits<target_simd_t>::length>());
+                            std::make_index_sequence<seqan::simd::simd_traits<target_simd_t>::length>());
         }
     }
 
@@ -58,14 +60,14 @@ public:
     constexpr void expand_into(std::array<target_simd_t, target_count> & target_array,
                                source_simd_t const & source) const noexcept
     {
-        if constexpr (seqan3::simd_traits<target_simd_t>::max_length >= 32 &&
+        if constexpr (seqan::simd::simd_traits<target_simd_t>::max_length >= 32 &&
                       (has_16_bit_packing<target_simd_t> || has_32_bit_packing<target_simd_t>) &&
                       has_8_bit_packing<source_simd_t>) {
             expand_into_intrinsics(target_array, source);
         } else { // try auto-vectorisation.
             expand_into_auto(target_array,
                              source,
-                             std::make_index_sequence<seqan3::simd_traits<source_simd_t>::length>());
+                             std::make_index_sequence<seqan::simd::simd_traits<source_simd_t>::length>());
         }
     }
 
@@ -77,7 +79,7 @@ private:
 
     // From 16 bit to 8 bit
     template <typename target_simd_t, typename source_simd_t, size_t source_count>
-        requires (seqan3::simd_traits<target_simd_t>::max_length == 64 && has_16_bit_packing<source_simd_t>)
+        requires (seqan::simd::simd_traits<target_simd_t>::max_length == 64 && has_16_bit_packing<source_simd_t>)
     constexpr void merge_into_intrinsics(target_simd_t & target,
                                          std::array<source_simd_t, source_count> const & source_array) const noexcept
     {
@@ -91,7 +93,7 @@ private:
 
     // From 32 bit to 8 bit
     template <typename target_simd_t, typename source_simd_t, size_t source_count>
-        requires (seqan3::simd_traits<target_simd_t>::max_length == 64 && has_32_bit_packing<source_simd_t>)
+        requires (seqan::simd::simd_traits<target_simd_t>::max_length == 64 && has_32_bit_packing<source_simd_t>)
     constexpr void merge_into_intrinsics(target_simd_t & target,
                                          std::array<source_simd_t, source_count> const & source_array) const noexcept
     {
@@ -118,7 +120,7 @@ private:
 
     // From 8 bit to 16 bit
     template <typename target_simd_t, size_t target_count, typename source_simd_t>
-        requires (seqan3::simd_traits<target_simd_t>::max_length == 64 && has_16_bit_packing<target_simd_t>)
+        requires (seqan::simd::simd_traits<target_simd_t>::max_length == 64 && has_16_bit_packing<target_simd_t>)
     constexpr void expand_into_intrinsics(std::array<target_simd_t, target_count> & target_array,
                                           source_simd_t const & source) const noexcept
     {
@@ -131,7 +133,7 @@ private:
 
     // From 8 bit to 32 bit
     template <typename target_simd_t, size_t target_count, typename source_simd_t>
-        requires (seqan3::simd_traits<target_simd_t>::max_length == 64 && has_32_bit_packing<target_simd_t>)
+        requires (seqan::simd::simd_traits<target_simd_t>::max_length == 64 && has_32_bit_packing<target_simd_t>)
     constexpr void expand_into_intrinsics(std::array<target_simd_t, target_count> & target_array,
                                           source_simd_t const & source) const noexcept
     {
@@ -156,7 +158,7 @@ private:
 
     // From 16 bit to 8 bit
     template <typename target_simd_t, typename source_simd_t, size_t source_count>
-        requires (seqan3::simd_traits<target_simd_t>::max_length == 32 && has_16_bit_packing<source_simd_t>)
+        requires (seqan::simd::simd_traits<target_simd_t>::max_length == 32 && has_16_bit_packing<source_simd_t>)
     constexpr void merge_into_intrinsics(target_simd_t & target,
                                          std::array<source_simd_t, source_count> const & source_array) const noexcept
     {
@@ -180,7 +182,7 @@ private:
 
     // From 32 bit to 8 bit
     template <typename target_simd_t, typename source_simd_t, size_t source_count>
-        requires (seqan3::simd_traits<target_simd_t>::max_length == 32 && has_32_bit_packing<source_simd_t>)
+        requires (seqan::simd::simd_traits<target_simd_t>::max_length == 32 && has_32_bit_packing<source_simd_t>)
     constexpr void merge_into_intrinsics(target_simd_t & target,
                                          std::array<source_simd_t, source_count> const & source_array) const noexcept
     {
@@ -229,7 +231,7 @@ private:
 
     // From 8 bit to 16 bit
     template <typename target_simd_t, size_t target_count, typename source_simd_t>
-        requires (seqan3::simd_traits<target_simd_t>::max_length == 32 && has_16_bit_packing<target_simd_t>)
+        requires (seqan::simd::simd_traits<target_simd_t>::max_length == 32 && has_16_bit_packing<target_simd_t>)
     constexpr void expand_into_intrinsics(std::array<target_simd_t, target_count> & target_array,
                                           source_simd_t const & source) const noexcept
     {
@@ -242,7 +244,7 @@ private:
 
     // From 8 bit to 32 bit
     template <typename target_simd_t, size_t target_count, typename source_simd_t>
-        requires (seqan3::simd_traits<target_simd_t>::max_length == 32 && has_32_bit_packing<target_simd_t>)
+        requires (seqan::simd::simd_traits<target_simd_t>::max_length == 32 && has_32_bit_packing<target_simd_t>)
     constexpr void expand_into_intrinsics(std::array<target_simd_t, target_count> & target_array,
                                           source_simd_t const & source) const noexcept
     {
@@ -267,7 +269,7 @@ private:
 
     // From 16 bit to 8 bit
     template <typename target_simd_t, typename source_simd_t, size_t source_count>
-        requires (seqan3::simd_traits<target_simd_t>::max_length == 16 && has_16_bit_packing<source_simd_t>)
+        requires (seqan::simd::simd_traits<target_simd_t>::max_length == 16 && has_16_bit_packing<source_simd_t>)
     constexpr void merge_into_intrinsics(target_simd_t & target,
                                          std::array<source_simd_t, source_count> const & source_array) const noexcept
     {
@@ -288,7 +290,7 @@ private:
 
     // From 32 bit to 8 bit
     template <typename target_simd_t, typename source_simd_t, size_t source_count>
-        requires (seqan3::simd_traits<target_simd_t>::max_length == 16 && has_32_bit_packing<source_simd_t>)
+        requires (seqan::simd::simd_traits<target_simd_t>::max_length == 16 && has_32_bit_packing<source_simd_t>)
     constexpr void merge_into_intrinsics(target_simd_t & target,
                                          std::array<source_simd_t, source_count> const & source_array) const noexcept
     {
@@ -336,7 +338,7 @@ private:
 
     // From 8 bit to 16 bit
     template <typename target_simd_t, size_t target_count, typename source_simd_t>
-        requires (seqan3::simd_traits<target_simd_t>::max_length == 16 && has_16_bit_packing<target_simd_t>)
+        requires (seqan::simd::simd_traits<target_simd_t>::max_length == 16 && has_16_bit_packing<target_simd_t>)
     constexpr void expand_into_intrinsics(std::array<target_simd_t, target_count> & target_array,
                                           source_simd_t const & source) const noexcept
     {
@@ -348,7 +350,7 @@ private:
 
     // From 8 bit to 32 bit
     template <typename target_simd_t, size_t target_count, typename source_simd_t>
-        requires (seqan3::simd_traits<target_simd_t>::max_length == 16 && has_32_bit_packing<target_simd_t>)
+        requires (seqan::simd::simd_traits<target_simd_t>::max_length == 16 && has_32_bit_packing<target_simd_t>)
     constexpr void expand_into_intrinsics(std::array<target_simd_t, target_count> & target_array,
                                           source_simd_t const & source) const noexcept
     {
@@ -370,8 +372,8 @@ private:
                                     std::array<source_simd_t, source_count> const & source_array,
                                     std::index_sequence<vec_idx...> const &) const noexcept
     {
-        using scalar_t = typename seqan3::simd_traits<target_simd_t>::scalar_type;
-        constexpr size_t simd_size_v = seqan3::simd_traits<source_simd_t>::length;
+        using scalar_t = typename seqan::simd::simd_traits<target_simd_t>::scalar_type;
+        constexpr size_t simd_size_v = seqan::simd::simd_traits<source_simd_t>::length;
         target = target_simd_t{
             (static_cast<scalar_t>(std::get<vec_idx / simd_size_v>(source_array)[vec_idx % simd_size_v]))...
         };
@@ -382,8 +384,8 @@ private:
                                     source_simd_t const & source,
                                     std::index_sequence<idx...> const &) const noexcept
     {
-        using scalar_t = typename seqan3::simd_traits<target_simd_t>::scalar_type;
-        constexpr size_t simd_size_v = seqan3::simd_traits<target_simd_t>::length;
+        using scalar_t = typename seqan::simd::simd_traits<target_simd_t>::scalar_type;
+        constexpr size_t simd_size_v = seqan::simd::simd_traits<target_simd_t>::length;
 
         ((target_array[idx / simd_size_v][idx % simd_size_v] = static_cast<scalar_t>(source[idx])), ...);
     }

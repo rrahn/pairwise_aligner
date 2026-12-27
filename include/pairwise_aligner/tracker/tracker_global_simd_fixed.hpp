@@ -14,6 +14,7 @@
 
 #include <cassert>
 #include <ranges>
+#include <vector>
 
 #include <pairwise_aligner/configuration/end_gap_policy.hpp>
 #include <pairwise_aligner/simd/simd_base.hpp>

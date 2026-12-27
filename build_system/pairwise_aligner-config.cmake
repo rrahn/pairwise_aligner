@@ -136,14 +136,11 @@ set (CMAKE_REQUIRED_FLAGS       ${CMAKE_CXX_FLAGS})
 # thread support (pthread, windows threads)
 # ----------------------------------------------------------------------------
 
-include ("${CMAKE_CURRENT_LIST_DIR}/fetch_seqan3.cmake")
-if (NOT TARGET seqan3::seqan3)
-    find_package (SeqAn3 REQUIRED CONFIG PATHS "${PAIRWISE_ALIGNER_SEQAN3_SOURCE_DIR}/build_system" NO_DEFAULT_PATH)
-endif ()
+include ("${CMAKE_CURRENT_LIST_DIR}/fetch_seqan_simd.cmake")
 
-set (PAIRWISE_ALIGNER_LIBRARIES ${PAIRWISE_ALIGNER_LIBRARIES} seqan3::seqan3)
-list (APPEND PAIRWISE_ALIGNER_DEPENDENCY_INCLUDE_DIRS "${PAIRWISE_ALIGNER_SEQAN3_SOURCE_DIR}/include")
-config_print ("Required dependency:                 SeqAn3 found.")
+set (PAIRWISE_ALIGNER_LIBRARIES ${PAIRWISE_ALIGNER_LIBRARIES} seqan::simd)
+list (APPEND PAIRWISE_ALIGNER_DEPENDENCY_INCLUDE_DIRS "${PAIRWISE_ALIGNER_SEQAN_SIMD_SOURCE_DIR}/include")
+config_print ("Required dependency:                 seqan-simd found.")
 
 # ----------------------------------------------------------------------------
 # Export targets
@@ -155,9 +152,7 @@ add_library (pairwise_aligner INTERFACE)
 target_compile_definitions (pairwise_aligner INTERFACE ${PAIRWISE_ALIGNER_DEFINITIONS})
 target_compile_options (pairwise_aligner INTERFACE ${PAIRWISE_ALIGNER_CXX_FLAGS_LIST})
 target_link_libraries (pairwise_aligner INTERFACE "${PAIRWISE_ALIGNER_LIBRARIES}")
-# include seqan3/include/ as -I, because seqan3 should never produce warnings.
 target_include_directories (pairwise_aligner INTERFACE "${PAIRWISE_ALIGNER_INCLUDE_DIR}")
-# include everything except seqan3/include/ as -isystem, i.e.
 # a system header which suppresses warnings of external libraries.
 target_include_directories (pairwise_aligner SYSTEM INTERFACE "${PAIRWISE_ALIGNER_DEPENDENCY_INCLUDE_DIRS}")
 add_library (seqan::pairwise_aligner ALIAS pairwise_aligner)

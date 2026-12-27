@@ -14,9 +14,12 @@
 
 #include <algorithm>
 #include <ranges>
-#include <seqan3/utility/container/aligned_allocator.hpp>
-#include <seqan3/utility/simd/views/to_simd.hpp>
-#include <seqan3/alphabet/adaptation/char.hpp>
+#include <stdexcept>
+#include <type_traits>
+#include <vector>
+
+#include <seqan/simd/aligned_allocator.hpp>
+#include <seqan/simd/simd_traits.hpp>
 
 namespace seqan::pairwise_aligner
 {
@@ -89,15 +92,25 @@ public:
             max_sequence_size = std::max<size_t>(max_sequence_size, std::ranges::distance(sequence));
         });
 
-        std::vector<simd_t, seqan3::aligned_allocator<simd_t, alignof(simd_t)>> simd_sequence{};
-        simd_sequence.reserve(max_sequence_size);
+        constexpr size_t lane_count = seqan::simd::simd_traits<native_simd_t>::length;
+        size_t const sequence_count = static_cast<size_t>(std::ranges::distance(sequence_collection));
+        if (sequence_count > lane_count)
+            throw std::invalid_argument{"The size of the underlying range must be less than or equal to the size of "
+                                        "the given simd type!"};
 
-        auto simd_view = sequence_collection | seqan3::views::to_simd<native_simd_t>(_padding_symbol);
+        std::vector<simd_t, seqan::simd::aligned_allocator<simd_t, alignof(simd_t)>> simd_sequence(
+            max_sequence_size,
+            simd_t{_padding_symbol});
 
-        for (auto && simd_vector_chunk : simd_view) {
-            for (auto && simd_vector : simd_vector_chunk) {
-                simd_sequence.emplace_back(std::move(simd_vector));
+        size_t lane = 0;
+        for (auto && sequence : sequence_collection) {
+            size_t pos = 0;
+            for (auto && symbol : sequence) {
+                using unsigned_symbol_t = std::make_unsigned_t<std::remove_cvref_t<decltype(symbol)>>;
+                simd_sequence[pos][lane] = static_cast<scalar_t>(static_cast<unsigned_symbol_t>(symbol));
+                ++pos;
             }
+            ++lane;
         }
         return _dp_vector.initialise(std::move(simd_sequence), std::forward<initialisation_strategy_t>(init_strategy));
     }

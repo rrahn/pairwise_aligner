@@ -17,10 +17,11 @@
 #include <bit>
 #include <ranges>
 #include <utility>
+#include <vector>
 
-#include <seqan3/utility/detail/bits_of.hpp>
-#include <seqan3/utility/container/aligned_allocator.hpp>
-#include <seqan3/utility/type_traits/basic.hpp>
+#include <climits>
+#include <seqan/simd/aligned_allocator.hpp>
+
 
 #include <pairwise_aligner/simd/simd_base.hpp>
 
@@ -47,7 +48,7 @@ struct _simd_rank_selector_impl_sse4<key_t>::type
 protected:
     using scalar_t = typename key_t::value_type;
     using native_key_t = typename key_t::native_simd_type;
-    using rank_map_t = std::vector<key_t, seqan3::aligned_allocator<key_t, alignof(key_t)>>;
+    using rank_map_t = std::vector<key_t, seqan::simd::aligned_allocator<key_t, alignof(key_t)>>;
 
     template <std::ranges::random_access_range ranks_t>
         requires (std::ranges::range_value_t<ranks_t>::size_v == key_t::size_v)

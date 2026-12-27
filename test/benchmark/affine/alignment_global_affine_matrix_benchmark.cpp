@@ -10,14 +10,6 @@
 #include <ranges>
 #include <string_view>
 
-#include <seqan3/alignment/configuration/align_config_method.hpp>
-#include <seqan3/alphabet/aminoacid/aa20.hpp>
-#include <seqan3/alphabet/adaptation/char.hpp>
-#include <seqan3/alphabet/views/to_char.hpp>
-#include <seqan3/test/performance/sequence_generator.hpp>
-#include <seqan3/test/performance/units.hpp>
-#include <seqan3/core/configuration/configuration.hpp>
-#include <seqan3/core/debug_stream.hpp>
 
 #include <pairwise_aligner/configuration/configure_aligner.hpp>
 #include <pairwise_aligner/configuration/score_model_matrix.hpp>
@@ -29,13 +21,7 @@
 void alignment_global_affine(benchmark::State & state)
 {
     size_t sequence_length = aligner::benchmark::sequence_size;
-    auto [seq1_aa, seq2_aa] = seqan3::test::generate_sequence_pairs<seqan3::aa20>(sequence_length, 1, 0)[0];
-
-    auto seq1_tmp = seq1_aa | seqan3::views::to_char;
-    auto seq2_tmp = seq2_aa | seqan3::views::to_char;
-
-    std::string seq1{std::ranges::begin(seq1_tmp), std::ranges::end(seq1_tmp)};
-    std::string seq2{std::ranges::begin(seq2_tmp), std::ranges::end(seq2_tmp)};;
+    auto [seq1, seq2] = aligner::benchmark::generate_sequence_pairs(aligner::benchmark::aa20_alphabet::symbols, sequence_length, 1, 0)[0];
 
     namespace pa = seqan::pairwise_aligner;
 
@@ -51,10 +37,9 @@ void alignment_global_affine(benchmark::State & state)
         score += aligner.compute(seq1, seq2).score();
 
     state.counters["score"] = score;
-    state.counters["cells"] = seqan3::test::pairwise_cell_updates(std::views::single(std::tie(seq1, seq2)),
-                                                                  seqan3::configuration{} |
-                                                                  seqan3::align_cfg::method_global{});
-    state.counters["CUPS"] = seqan3::test::cell_updates_per_second(state.counters["cells"]);
+    auto const cell_updates = aligner::benchmark::pairwise_cell_updates(seq1, seq2);
+    state.counters["cells"] = static_cast<double>(cell_updates);
+    state.counters["CUPS"] = aligner::benchmark::cell_updates_per_second(cell_updates);
 }
 
 BENCHMARK(alignment_global_affine);

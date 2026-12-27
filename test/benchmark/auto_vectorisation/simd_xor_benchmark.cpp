@@ -9,7 +9,7 @@
 
 #include <ranges>
 #include <string_view>
-#include <seqan3/utility/simd/all.hpp>
+#include <seqan/simd/all.hpp>
 
 #include <pairwise_aligner/simd/simd_score_type.hpp>
 
@@ -45,3 +45,5 @@ void simd_xor(benchmark::State& state) {
 BENCHMARK_TEMPLATE(simd_xor, int32_t);
 BENCHMARK_TEMPLATE(simd_xor, int16_t);
 BENCHMARK_TEMPLATE(simd_xor, int8_t);
+
+BENCHMARK_MAIN();

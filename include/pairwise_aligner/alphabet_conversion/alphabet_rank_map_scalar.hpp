@@ -15,6 +15,7 @@
 #include <algorithm>
 #include <cassert>
 #include <concepts>
+#include <cstdint>
 #include <ranges>
 #include <vector>
 

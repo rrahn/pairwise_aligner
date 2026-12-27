@@ -13,6 +13,9 @@
 #pragma once
 
 #include <cassert>
+#include <functional>
+
+#include <pairwise_aligner/utility/slice_view.hpp>
 
 #include <pairwise_aligner/matrix/dp_matrix_state_handle.hpp>
 namespace seqan::pairwise_aligner {
@@ -139,7 +142,7 @@ protected:
     {
         std::ptrdiff_t const column_chunk_size = base_t::dp_column()[0].size() - 1;
         std::ptrdiff_t const column_offset = column_chunk_size * index;
-        return seqan3::views::slice(base_t::column_sequence(), column_offset, column_offset + column_chunk_size);
+        return seqan::pairwise_aligner::detail::slice(base_t::column_sequence(), column_offset, column_offset + column_chunk_size);
 
     }
 

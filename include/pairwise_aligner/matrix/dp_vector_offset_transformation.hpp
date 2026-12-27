@@ -14,8 +14,9 @@
 
 #include <algorithm>
 #include <ranges>
+#include <vector>
 
-#include <seqan3/utility/container/aligned_allocator.hpp>
+#include <seqan/simd/aligned_allocator.hpp>
 
 namespace seqan::pairwise_aligner
 {
@@ -82,7 +83,7 @@ public:
         // expect simd range!
         using offset_t = std::invoke_result_t<offset_fn_t, std::ranges::range_rvalue_reference_t<sequence_t>>;
 
-        std::vector<offset_t, seqan3::aligned_allocator<offset_t, alignof(offset_t)>> offset_sequence{};
+        std::vector<offset_t, seqan::simd::aligned_allocator<offset_t, alignof(offset_t)>> offset_sequence{};
         offset_sequence.resize(std::ranges::distance(sequence));
         std::ranges::move(sequence | std::views::transform([&] (auto && symbol) -> offset_t {
             return _offset_fn(std::move(symbol));

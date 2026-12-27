@@ -12,7 +12,9 @@
 
 #pragma once
 
-#include <seqan3/utility/views/slice.hpp>
+#include <functional>
+
+#include <pairwise_aligner/utility/slice_view.hpp>
 
 #include <pairwise_aligner/matrix/dp_matrix_lane.hpp>
 #include <pairwise_aligner/matrix/dp_matrix_lane_width.hpp>

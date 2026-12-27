@@ -40,14 +40,6 @@ list (APPEND PAIRWISE_ALIGNER_GCOVR_ARGUMENTS "${PROJECT_BINARY_DIR}")
 list (APPEND PAIRWISE_ALIGNER_GCOVR_ARGUMENTS "--filter;\'${PAIRWISE_ALIGNER_CLONE_DIR}/include/pairwise_aligner/.*\'")
 # Include all files whose path match '${PAIRWISE_ALIGNER_CLONE_DIR}/test/include/pairwise_aligner/test/.*'.
 list (APPEND PAIRWISE_ALIGNER_GCOVR_ARGUMENTS "--filter;\'${PAIRWISE_ALIGNER_CLONE_DIR}/test/include/pairwise_aligner/test/.*\'")
-# Include all files whose path match '${PAIRWISE_ALIGNER_SEQAN3_SOURCE_DIR}/include/seqan3/.*'.
-list (APPEND SEQAN3_GCOVR_ARGUMENTS "--filter;\'${PAIRWISE_ALIGNER_SEQAN3_SOURCE_DIR}/include/seqan3/.*\'")
-# Include all files whose path match '${PAIRWISE_ALIGNER_SEQAN3_SOURCE_DIR}/test/include/seqan3/test/.*'.
-list (APPEND SEQAN3_GCOVR_ARGUMENTS "--filter;\'${PAIRWISE_ALIGNER_SEQAN3_SOURCE_DIR}/test/include/seqan3/test/.*\'")
-# Remove all files whose path match '${PAIRWISE_ALIGNER_SEQAN3_SOURCE_DIR}/include/seqan3/contrib/.*'.
-list (APPEND SEQAN3_GCOVR_ARGUMENTS "--exclude;\'${PAIRWISE_ALIGNER_SEQAN3_SOURCE_DIR}/include/seqan3/contrib/.*\'")
-# Remove all files whose path match '${PAIRWISE_ALIGNER_SEQAN3_SOURCE_DIR}/include/seqan3/std/.*'.
-list (APPEND SEQAN3_GCOVR_ARGUMENTS "--exclude;\'${PAIRWISE_ALIGNER_SEQAN3_SOURCE_DIR}/include/seqan3/std/.*\'")
 # Remove line coverage for all lines that match '^\s*$', i.e. empty lines.
 list (APPEND PAIRWISE_ALIGNER_GCOVR_ARGUMENTS "--exclude-lines-by-pattern;\\\'^\\\\s*$$\\\'")
 # Remove line coverage for all lines that match "^\s*[\{\}]\s*\;*\s*(//.*)?$", i.e. lines with a single '{' or '}' which
@@ -112,8 +104,8 @@ add_custom_command(
 
 macro (pairwise_aligner_test unit_test_cpp)
     file (RELATIVE_PATH unit_test "${CMAKE_SOURCE_DIR}/../unit" "${CMAKE_CURRENT_LIST_DIR}/${unit_test_cpp}")
-    seqan3_test_component (target "${unit_test}" TARGET_NAME)
-    seqan3_test_component (test_name "${unit_test}" TEST_NAME)
+    pairwise_aligner_test_component (target "${unit_test}" TARGET_NAME)
+    pairwise_aligner_test_component (test_name "${unit_test}" TEST_NAME)
 
     add_executable (${target} ${unit_test_cpp})
     target_link_libraries (${target} seqan::pairwise_aligner::test::coverage)
@@ -130,8 +122,8 @@ macro (pairwise_aligner_test unit_test_cpp)
     unset (test_name)
 endmacro ()
 
-seqan3_require_ccache ()
-seqan3_require_test ()
+pairwise_aligner_require_ccache ()
+pairwise_aligner_require_test ()
 
 # add all unit tests
 add_subdirectories_of ("${CMAKE_CURRENT_SOURCE_DIR}/../unit")

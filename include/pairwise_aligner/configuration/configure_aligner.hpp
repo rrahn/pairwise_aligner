@@ -15,8 +15,8 @@
 #include <concepts>
 #include <type_traits>
 
-#include <seqan3/utility/type_pack/traits.hpp>
-#include <seqan3/utility/type_traits/lazy_conditional.hpp>
+
+#include <pairwise_aligner/utility/lazy_conditional.hpp>
 
 #include <pairwise_aligner/configuration/end_gap_policy.hpp>
 #include <pairwise_aligner/configuration/rule_category.hpp>
@@ -69,31 +69,31 @@ private:
 
         // now we need to iterate over list and find_if type
         using substitution_configuration_t =
-            typename seqan3::pack_traits::at<seqan3::pack_traits::find_if<is_score_configuration, _configurations_t...>,
+            typename seqan::pairwise_aligner::detail::pack_at<seqan::pairwise_aligner::detail::pack_find_if<is_score_configuration, _configurations_t...>,
                                              _configurations_t...>;
 
         using gap_configuration_t =
-            typename seqan3::pack_traits::at<seqan3::pack_traits::find_if<is_gap_configuration, _configurations_t...>,
+            typename seqan::pairwise_aligner::detail::pack_at<seqan::pairwise_aligner::detail::pack_find_if<is_gap_configuration, _configurations_t...>,
                                              _configurations_t...>;
 
 
         static constexpr std::ptrdiff_t method_configuration_index =
-            seqan3::pack_traits::find_if<is_method_configuration, _configurations_t...>;
+            seqan::pairwise_aligner::detail::pack_find_if<is_method_configuration, _configurations_t...>;
 
         template <typename index_t>
-        using at_wrapper = seqan3::pack_traits::at<index_t::value, _configurations_t...>;
+        using at_wrapper = seqan::pairwise_aligner::detail::pack_at<index_t::value, _configurations_t...>;
 
         using method_configuration_type =
-            seqan3::detail::lazy_conditional_t<method_configuration_index != -1,
-                seqan3::detail::lazy<at_wrapper, std::integral_constant<std::ptrdiff_t, method_configuration_index>>,
+            seqan::pairwise_aligner::detail::lazy_conditional_t<method_configuration_index != -1,
+                seqan::pairwise_aligner::detail::lazy<at_wrapper, std::integral_constant<std::ptrdiff_t, method_configuration_index>>,
                 std::void_t<>>;
 
         template <typename configuration_t>
         using is_local_type = typename configuration_t::is_local_type;
 
         static constexpr bool is_local =
-            seqan3::detail::lazy_conditional_t<method_configuration_index != -1,
-                                               seqan3::detail::lazy<is_local_type, method_configuration_type>,
+            seqan::pairwise_aligner::detail::lazy_conditional_t<method_configuration_index != -1,
+                                               seqan::pairwise_aligner::detail::lazy<is_local_type, method_configuration_type>,
                                                std::false_type>::value;
 
         using score_type = typename substitution_configuration_t::score_type;

@@ -12,7 +12,7 @@
 
 #pragma once
 
-#include <seqan3/utility/type_traits/lazy_conditional.hpp>
+#include <pairwise_aligner/utility/lazy_conditional.hpp>
 
 #include <pairwise_aligner/simd/simd_base.hpp>
 #include <pairwise_aligner/simd/simd_rank_selector_impl_sse4.hpp>
@@ -30,7 +30,7 @@ template <typename key_t>
 struct simd_rank_selector_default
 {
 protected:
-    using rank_map_t = std::vector<key_t, seqan3::aligned_allocator<key_t, alignof(key_t)>>;
+    using rank_map_t = std::vector<key_t, seqan::simd::aligned_allocator<key_t, alignof(key_t)>>;
 
     template <std::ranges::random_access_range ranks_t>
         requires (std::constructible_from<key_t, std::ranges::range_reference_t<ranks_t>>)
@@ -52,25 +52,25 @@ protected:
 };
 
 template <typename index_t>
-using eight_bit_rank_selector_t = seqan3::detail::lazy_conditional_t<
+using eight_bit_rank_selector_t = seqan::pairwise_aligner::detail::lazy_conditional_t<
                                     detail::max_simd_size == 64,
-                                    seqan3::detail::lazy<simd_rank_selector_impl_avx512, index_t>,
-                                    seqan3::detail::lazy_conditional_t<
+                                    seqan::pairwise_aligner::detail::lazy<simd_rank_selector_impl_avx512, index_t>,
+                                    seqan::pairwise_aligner::detail::lazy_conditional_t<
                                         detail::max_simd_size == 32,
-                                        seqan3::detail::lazy<simd_rank_selector_impl_avx2, index_t>,
-                                        seqan3::detail::lazy_conditional_t<
+                                        seqan::pairwise_aligner::detail::lazy<simd_rank_selector_impl_avx2, index_t>,
+                                        seqan::pairwise_aligner::detail::lazy_conditional_t<
                                             detail::max_simd_size == 16,
-                                            seqan3::detail::lazy<simd_rank_selector_impl_sse4, index_t>,
-                                            seqan3::detail::lazy<simd_rank_selector_default, index_t>
+                                            seqan::pairwise_aligner::detail::lazy<simd_rank_selector_impl_sse4, index_t>,
+                                            seqan::pairwise_aligner::detail::lazy<simd_rank_selector_default, index_t>
                                         >
                                     >
                                 >;
 
 template <typename index_t>
 using simd_rank_selector_t =
-        seqan3::detail::lazy_conditional_t<index_t::size_v == detail::max_simd_size,
-                            seqan3::detail::lazy<eight_bit_rank_selector_t, index_t>,
-                            seqan3::detail::lazy<simd_rank_selector_default, index_t>
+        seqan::pairwise_aligner::detail::lazy_conditional_t<index_t::size_v == detail::max_simd_size,
+                            seqan::pairwise_aligner::detail::lazy<eight_bit_rank_selector_t, index_t>,
+                            seqan::pairwise_aligner::detail::lazy<simd_rank_selector_default, index_t>
                         >;
 
 } // namespace detail

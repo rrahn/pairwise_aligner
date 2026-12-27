@@ -22,8 +22,8 @@ target_link_libraries (${target} seqan::pairwise_aligner::test::header)
 add_test (NAME "header/${target}" COMMAND ${target})
 
 foreach (header ${header_files})
-    seqan3_test_component (header_test_name "${header}" TEST_NAME)
-    seqan3_test_component (header_target_name "${header}" TARGET_UNIQUE_NAME)
+    pairwise_aligner_test_component (header_test_name "${header}" TEST_NAME)
+    pairwise_aligner_test_component (header_target_name "${header}" TARGET_UNIQUE_NAME)
 
     foreach (header_sub_test "header-guard" "no-self-include")
         set (header_target_source "${PROJECT_BINARY_DIR}/${target}_files/${header_test_name}.hpp-${header_sub_test}.cpp")
@@ -41,9 +41,9 @@ foreach (header ${header_files})
                                     "-DHEADER_COMPONENT=pairwise_aligner"
                                     "-DHEADER_SUB_TEST=${header_sub_test}"
                                     "-P"
-                                    "${PAIRWISE_ALIGNER_SEQAN3_SOURCE_DIR}/test/header/generate_header_source.cmake"
+                                    "${CMAKE_CURRENT_LIST_DIR}/generate_header_source.cmake"
                             DEPENDS "${header_base_path}/${header}"
-                                    "${PAIRWISE_ALIGNER_SEQAN3_SOURCE_DIR}/test/header/generate_header_source.cmake")
+                                    "${CMAKE_CURRENT_LIST_DIR}/generate_header_source.cmake")
 
         add_library (${header_target} OBJECT "${header_target_source}")
 
@@ -62,6 +62,6 @@ foreach (header ${header_files})
     endforeach ()
 endforeach ()
 
-seqan3_require_ccache ()
-seqan3_require_benchmark ()
-seqan3_require_test ()
+pairwise_aligner_require_ccache ()
+pairwise_aligner_require_benchmark ()
+pairwise_aligner_require_test ()

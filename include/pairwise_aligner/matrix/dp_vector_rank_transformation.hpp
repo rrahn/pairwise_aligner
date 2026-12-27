@@ -14,8 +14,9 @@
 
 #include <algorithm>
 #include <ranges>
+#include <vector>
 
-#include <seqan3/utility/container/aligned_allocator.hpp>
+#include <seqan/simd/aligned_allocator.hpp>
 
 namespace seqan::pairwise_aligner
 {
@@ -83,7 +84,7 @@ public:
     template <std::ranges::forward_range sequence_t, typename initialisation_strategy_t>
     auto initialise(sequence_t && sequence, initialisation_strategy_t && init_strategy)
     {
-        std::vector<rank_t, seqan3::aligned_allocator<rank_t, alignof(rank_t)>> rank_sequence{};
+        std::vector<rank_t, seqan::simd::aligned_allocator<rank_t, alignof(rank_t)>> rank_sequence{};
         rank_sequence.resize(std::ranges::distance(sequence));
         std::ranges::copy(sequence | std::views::transform([&] (auto const & symbol) -> rank_t {
             return _rank_map[symbol];
