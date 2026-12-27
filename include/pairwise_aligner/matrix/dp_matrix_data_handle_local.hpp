@@ -12,6 +12,8 @@
 
 #pragma once
 
+#include <algorithm>
+
 #include <pairwise_aligner/matrix/dp_matrix_data_handle.hpp>
 
 namespace seqan::pairwise_aligner

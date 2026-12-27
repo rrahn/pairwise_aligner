@@ -14,6 +14,7 @@
 
 #include <cassert>
 #include <cmath>
+#include <cstdint>
 
 namespace seqan::pairwise_aligner {
 inline namespace v1

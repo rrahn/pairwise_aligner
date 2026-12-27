@@ -14,6 +14,7 @@
 
 #include <algorithm>
 #include <ranges>
+#include <vector>
 
 #include <seqan3/utility/container/aligned_allocator.hpp>
 
@@ -104,7 +105,7 @@ struct dp_vector_rank_upcast_factory_fn
 } // namespace detail
 
 template <typename simd_t>
-inline constexpr detail::dp_vector_rank_upcast_factory_fn dp_vector_rank_upcast_factory<simd_t>{};
+inline constexpr detail::dp_vector_rank_upcast_factory_fn<simd_t> dp_vector_rank_upcast_factory{};
 
 } // inline namespace v1
 }  // namespace seqan::pairwise_aligner

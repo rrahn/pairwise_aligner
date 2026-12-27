@@ -13,7 +13,10 @@
 #pragma once
 
 #include <cassert>
+#include <functional>
 #include <tuple>
+
+#include <seqan3/utility/views/slice.hpp>
 
 #include <pairwise_aligner/matrix/dp_matrix_state_handle.hpp>
 #include <pairwise_aligner/type_traits.hpp>

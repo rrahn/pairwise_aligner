@@ -12,6 +12,7 @@
 
 #pragma once
 
+#include <algorithm>
 #include <cassert>
 
 #include <pairwise_aligner/configuration/end_gap_policy.hpp>

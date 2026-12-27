@@ -14,6 +14,7 @@
 
 #include <algorithm>
 #include <ranges>
+#include <vector>
 
 #include <seqan3/utility/container/aligned_allocator.hpp>
 

@@ -14,6 +14,8 @@
 
 #include <immintrin.h>
 
+#include <array>
+
 #include <pairwise_aligner/simd/simd_base.hpp>
 
 namespace seqan::pairwise_aligner

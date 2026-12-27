@@ -17,6 +17,7 @@
 #include <bit>
 #include <ranges>
 #include <utility>
+#include <vector>
 
 #include <seqan3/utility/detail/bits_of.hpp>
 #include <seqan3/utility/container/aligned_allocator.hpp>

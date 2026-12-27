@@ -12,6 +12,8 @@
 
 #pragma once
 
+#include <cstddef>
+
 namespace seqan::pairwise_aligner
 {
 inline namespace v1

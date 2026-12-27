@@ -17,6 +17,7 @@
 
 #include <pairwise_aligner/matrix/dp_matrix_column_base.hpp>
 #include <pairwise_aligner/matrix/dp_matrix_state_handle.hpp>
+#include <pairwise_aligner/simd/simd_score_type.hpp>
 #include <pairwise_aligner/utility/type_list.hpp>
 #include <pairwise_aligner/type_traits.hpp>
 

@@ -15,6 +15,7 @@
 #include <algorithm>
 #include <ranges>
 #include <span>
+#include <vector>
 
 namespace seqan::pairwise_aligner
 {

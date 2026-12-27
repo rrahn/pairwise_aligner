@@ -12,6 +12,8 @@
 
 #pragma once
 
+#include <functional>
+
 #include <seqan3/utility/views/slice.hpp>
 
 #include <pairwise_aligner/matrix/dp_matrix_lane.hpp>

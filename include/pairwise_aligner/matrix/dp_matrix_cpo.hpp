@@ -12,6 +12,9 @@
 
 #pragma once
 
+#include <functional>
+#include <utility>
+
 #include <pairwise_aligner/utility/priority_tag.hpp>
 
 namespace seqan::pairwise_aligner

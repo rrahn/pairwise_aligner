@@ -20,15 +20,15 @@ configure:
     cmake -S test/unit -B {{build_dir}} -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DPAIRWISE_ALIGNER_SIMD_ISA={{simd_isa}}
 
 build: configure
-    cmake --build {{build_dir}} -j
+    cmake --build {{build_dir}} -j {{num_cpus()}}
 
 test: build
-    ctest --test-dir {{build_dir}} -j --output-on-failure
+    ctest --test-dir {{build_dir}} -j {{num_cpus()}} --output-on-failure
 
 # Every public header compiles on its own and has a header guard.
 header-test:
     cmake -S test/header -B {{header_build_dir}} -DCMAKE_BUILD_TYPE=Release -DPAIRWISE_ALIGNER_SIMD_ISA={{simd_isa}}
-    cmake --build {{header_build_dir}} -j
+    cmake --build {{header_build_dir}} -j {{num_cpus()}}
     ctest --test-dir {{header_build_dir}} --output-on-failure
 
 format-check:

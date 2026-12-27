@@ -13,6 +13,9 @@
 #pragma once
 
 #include <cassert>
+#include <functional>
+
+#include <seqan3/utility/views/slice.hpp>
 
 #include <pairwise_aligner/matrix/dp_matrix_state_handle.hpp>
 namespace seqan::pairwise_aligner {
